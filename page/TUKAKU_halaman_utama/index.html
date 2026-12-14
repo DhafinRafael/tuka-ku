@@ -124,12 +124,14 @@
 
 
 
-        <script type="module">
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { getAuth,
+        import {
+            getAuth,
             signInWithEmailAndPassword,
             createUserWithEmailAndPassword,
-            updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCSpDIw7qJF7RdqKJK7e_0cqpj-AiPAQlA",
@@ -172,8 +174,15 @@
         mqDesktop.addEventListener("change", perbaruiTampilanAuth);
 
         async function login() {
-            const email = document.getElementById("email_input").value.trim();
-            const password = document.getElementById("password_input").value;
+            const emailEl = document.getElementById("email_input");
+            const passwordEl = document.getElementById("password_input");
+            const email = emailEl ? emailEl.value.trim() : "";
+            const password = passwordEl ? passwordEl.value : "";
+
+            if (!email || !password) {
+                alert("Silakan isi email dan password terlebih dahulu.");
+                return;
+            }
 
             try {
                 const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -186,17 +195,15 @@
             }
         }
 
-
-
         function tampilkanFormMasuk(event) {
-        if (event) event.preventDefault();
-        const panelMasuk = document.getElementById("view-login-desktop");
-        const panelDaftar = document.getElementById("view-daftar");
-        if (viewDaftar) viewDaftar.style.display = "none";
-        if (loginDesktopEl) loginDesktopEl.style.display = "block";
+            if (event) event.preventDefault();
+            const panelMasuk = document.getElementById("view-login-desktop");
+            const panelDaftar = document.getElementById("view-daftar");
+            if (panelDaftar) panelDaftar.style.display = "none";
+            if (panelMasuk) panelMasuk.style.display = "block";
         }
 
-        function tampilkanFormDaftar() {
+        function tampilkanFormDaftar(event) {
             if (event) event.preventDefault();
             const viewDaftar = document.getElementById("view-daftar");
             const viewLoginDesktop = document.getElementById("view-login-desktop");
@@ -206,47 +213,58 @@
             }
         }
 
-        
-        async function daftarDesktop() {
-        const nama = document.getElementById("nama_input").value.trim();
-        const noHp = document.getElementById("hp_input").value.trim();
-        const email = document.getElementById("daftar_email_input").value.trim();
-        const password = document.getElementById("daftar_password_input").value;
+        async function daftarDesktop(event) {
+            if (event) event.preventDefault();
 
-        if (!nama || !noHp || !email || !password) {
-            alert("Nama, Nomor Hp, Email, dan Password wajib diisi.");
-            return;
+            const namaEl = document.getElementById("nama_input");
+            const hpEl = document.getElementById("hp_input");
+            const emailEl = document.getElementById("daftar_email_input");
+            const passwordEl = document.getElementById("daftar_password_input");
+
+            if (!namaEl || !hpEl || !emailEl || !passwordEl) {
+                console.error("Elemen input daftar tidak ditemukan:", { namaEl, hpEl, emailEl, passwordEl });
+                alert("Terjadi kesalahan pada form pendaftaran (ID input tidak sesuai).");
+                return;
+            }
+
+            const nama = namaEl.value.trim();
+            const noHp = hpEl.value.trim();
+            const email = emailEl.value.trim();
+            const password = passwordEl.value;
+
+            if (!nama || !noHp || !email || !password) {
+                alert("Nama, Nomor Hp, Email, dan Password wajib diisi.");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password minimal harus 6 karakter.");
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(userCredential.user, { displayName: nama });
+                alert("Pendaftaran berhasil! Silakan masuk menggunakan akun barumu.");
+                tampilkanFormMasuk();
+            } catch (error) {
+                console.error("Detail error daftar:", error.code, error.message);
+                alert("Gagal Daftar: " + error.code);
+            }
         }
 
-        if (password.length < 6) {
-            alert("Password minimal harus 6 karakter.");
-            return;
-        }
+        window.login = login;
+        window.tampilkanFormDaftar = tampilkanFormDaftar;
+        window.tampilkanFormMasuk = tampilkanFormMasuk;
+        window.daftarDesktop = daftarDesktop;
+    </script>
 
-        try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            await updateProfile(userCredential.user, { displayName: nama });
-            alert("Pendaftaran berhasil! Silakan masuk menggunakan akun barumu.");
-            tampilkanFormMasuk();
-        } catch (error) {
-            console.error("Detail error daftar:", error.code, error.message);
-            alert("Gagal Daftar: " + error.code);
-        }
-    }
-
-    window.login = login;
-    window.tampilkanFormDaftar = tampilkanFormDaftar;
-    window.tampilkanFormMasuk = tampilkanFormMasuk;
-    window.daftarDesktop = daftarDesktop;
-        </script>
-
-        <script src="https://kit.fontawesome.com/0c1e7f3d8b.js" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-        <script>
-            AOS.init();
-        </script>
+    <script src="https://kit.fontawesome.com/0c1e7f3d8b.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
     </script>
 
 
