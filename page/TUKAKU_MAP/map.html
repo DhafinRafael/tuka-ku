@@ -6,31 +6,155 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>map</title>
 
+     <link rel="shortcut icon" href="favicon.svg">
+
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/map.js"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- UIkit CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
 </head>
 <body>
-    
-  <input
-      id="pac-input"
-      class="controls uk-input"
-      type="text"
-      placeholder="Telusuri"
-    />
 
-    <a class="area-icon-map" href="#"><i class="fa fa-map-marker"></i></a>
-
+    <input
+        id="pac-input"
+        class="controls uk-input"
+        type="text"
+        placeholder="Telusuri alamat..."
+        style="position: fixed; top: 12px; left: 12px; right: 12px; width: calc(100% - 24px); z-index: 1000; background: #fff; border-radius: 10px;"
+      />
+  
     <div id="map"></div>
 
-    <script
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-joHIQ1oEOF4Fiua9E5gDmNhIiT6RI2g&callback=initMap&libraries=places&v=weekly"
-    async
-  ></script>
+    <div class="panel-lokasi">
+        <p id="teks_alamat_terpilih" class="panel-alamat">Geser atau klik peta untuk memilih titik...</p>
+        <p id="teks_koordinat_terpilih" class="panel-koordinat">Lat: - , Lng: -</p>
+        <button type="button" id="btn_konfirmasi_lokasi" class="btn-pilih-lokasi">
+            Gunakan Lokasi Ini
+        </button>
+    </div>
+
+   <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const STORAGE_KEY_LOKASI = "tukaku_lokasi_pesanan";
+        const defaultLatLng = [-6.9932, 110.4203];
+
+        const map = L.map("map").setView(defaultLatLng, 14);
+
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const marker = L.marker(defaultLatLng, { draggable: true })
+            .addTo(map)
+            .bindPopup("Geser pin atau klik peta untuk ubah lokasi")
+            .openPopup();
+
+        const elAlamat = document.getElementById("teks_alamat_terpilih");
+        const elKoordinat = document.getElementById("teks_koordinat_terpilih");
+        const btnKonfirmasi = document.getElementById("btn_konfirmasi_lokasi");
+        const inputCari = document.getElementById("pac-input");
+
+        let dataLokasiAktif = {
+            alamat: "",
+            lat: defaultLatLng[0],
+            lng: defaultLatLng[1]
+        };
+
+        async function ambilAlamatDariKoordinat(lat, lng) {
+            elKoordinat.textContent = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+            elAlamat.textContent = "Mengambil alamat...";
+
+            let alamatHasil = `Koordinat ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            try {
+                const res = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`
+                );
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.display_name) {
+                        alamatHasil = json.display_name;
+                    }
+                }
+            } catch (err) {
+                console.warn("Reverse geocoding gagal, pakai koordinat:", err);
+            }
+
+            dataLokasiAktif = {
+                alamat: alamatHasil,
+                lat: Number(lat.toFixed(6)),
+                lng: Number(lng.toFixed(6))
+            };
+
+            elAlamat.textContent = dataLokasiAktif.alamat;
+            localStorage.setItem(STORAGE_KEY_LOKASI, JSON.stringify(dataLokasiAktif));
+        }
+
+        function perbaruiTitik(lat, lng, pindahkanMap = false) {
+            marker.setLatLng([lat, lng]);
+            if (pindahkanMap) {
+                map.setView([lat, lng], 16);
+            }
+            ambilAlamatDariKoordinat(lat, lng);
+        }
+
+        marker.on("dragend", () => {
+            const pos = marker.getLatLng();
+            perbaruiTitik(pos.lat, pos.lng, false);
+        });
+
+        map.on("click", (e) => {
+            perbaruiTitik(e.latlng.lat, e.latlng.lng, false);
+        });
+
+        inputCari.addEventListener("keydown", async (e) => {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            const query = inputCari.value.trim();
+            if (!query) return;
+
+            elAlamat.textContent = "Mencari lokasi...";
+            try {
+                const res = await fetch(
+                    `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`
+                );
+                const hasil = await res.json();
+                if (Array.isArray(hasil) && hasil.length > 0) {
+                    const lat = parseFloat(hasil[0].lat);
+                    const lon = parseFloat(hasil[0].lon);
+                    perbaruiTitik(lat, lon, true);
+                } else {
+                    elAlamat.textContent = "Lokasi tidak ditemukan. Coba kata kunci lain.";
+                }
+            } catch (err) {
+                console.error("Gagal mencari lokasi:", err);
+                elAlamat.textContent = "Terjadi kesalahan saat mencari lokasi.";
+            }
+        });
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    perbaruiTitik(pos.coords.latitude, pos.coords.longitude, true);
+                },
+                () => {
+                    perbaruiTitik(defaultLatLng[0], defaultLatLng[1], false);
+                }
+            );
+        } else {
+            perbaruiTitik(defaultLatLng[0], defaultLatLng[1], false);
+        }
+
+        btnKonfirmasi.addEventListener("click", () => {
+            localStorage.setItem(STORAGE_KEY_LOKASI, JSON.stringify(dataLokasiAktif));
+            window.location.href = "../TUKAKU_Pemesanan/index.html";
+        });
+    </script>
+
     <!-- UIkit JS -->
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
 </body>
 </html>

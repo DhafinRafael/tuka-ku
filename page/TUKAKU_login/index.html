@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>halaman daftar 1</title>
+    <title>halaman login</title>
     <link rel="shortcut icon" href="images/favicon.svg">
 
     <link rel="stylesheet" href="style.css">
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
 
@@ -18,7 +17,7 @@
         <div class="bg-yellow ">
             <div uk-grid>
                 <div class="uk-width-1-6 uk-text-center icon-back">
-                    <i class="fa fa-chevron-left"></i>
+                    <i onclick="history.back()" class="fa fa-chevron-left"></i>
                 </div>
                 <div class="uk-width-5-6 ">
                     <h1 class="area-login"><b>LOGIN</b></h1>
@@ -43,7 +42,7 @@
     </div>
 
     <div class="area-button uk-text-center">
-        <button class="area-button-lanjut uk-button" onclick="login()">Lanjut</button>
+        <button class="area-button-lanjut uk-button" onclick="login()" id="login_button">Lanjut</button>
     </div>
 
     <div class="area-icon">
@@ -69,56 +68,45 @@
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
 
-    <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
-<script src="https://www.gstatic.com/firebasejs/8.8.0/firebase-app.js"></script>
 
-<!-- If you enabled Analytics in your project, add the Firebase SDK for Analytics -->
-<script src="https://www.gstatic.com/firebasejs/8.8.0/firebase-analytics.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-<!-- Add Firebase products that you want to use -->
-<script src="https://www.gstatic.com/firebasejs/8.8.0/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.8.0/firebase-firestore.js"></script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCSpDIw7qJF7RdqKJK7e_0cqpj-AiPAQlA",
+    authDomain: "tukaku.firebaseapp.com",
+    projectId: "tukaku",
+    storageBucket: "tukaku.firebasestorage.app",
+    messagingSenderId: "576057668854",
+    appId: "1:576057668854:web:a693f8e2cd0c1d4d1628d7",
+    measurementId: "G-7B84HVHJFK"
+  };
 
-<!-- UIkit JS -->
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
 
-<script>
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    var firebaseConfig = {
-        apiKey: "AIzaSyBQs0KRC2LcP5NKruxGzMJmmuR9_dbB89k",
-        authDomain: "tukaku-chat.firebaseapp.com",
-        databaseURL: "https://tukaku-chat-default-rtdb.firebaseio.com",
-        projectId: "tukaku-chat",
-        storageBucket: "tukaku-chat.appspot.com",
-        messagingSenderId: "1024885316723",
-        appId: "1:1024885316723:web:dee975b51b000969419e06",
-        measurementId: "G-5PFD7WHYHW"
-    };
+  async function login() {
+    const email = document.getElementById("email_input").value.trim();
+    const password = document.getElementById("password_input").value;
 
-    // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
-    firebase.analytics();
-
-
-    function login(){
-        var email = document.getElementById('email_input').value;
-        var password = document.getElementById('password_input').value;
-        
-        firebase.auth().signInWithEmailAndPassword(email, password)
-        .then((userCredential) => {
-            localStorage.setItem("token",userCredential.user.refreshToken)
-            window.location.href = "./../TUKAKU_Beranda/index.html"
-        })
-        .catch((error) => {
-            var errorCode = error.code;
-            var errorMessage = error.message;
-
-            window.alert("Gagal Masuk")
-        });
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const token = await userCredential.user.getIdToken();
+      localStorage.setItem("token", token);
+      window.location.href = "../TUKAKU_Beranda/index.html";
+    } catch (error) {
+      console.error("Detail error login:", error.code, error.message);
+      window.alert("Gagal Masuk: " + error.code);
     }
+  }
 
+  // Expose ke global agar bisa dipanggil dari onclick="login()" di HTML
+  window.login = login;
 </script>
+
+
     </body>
 </html>

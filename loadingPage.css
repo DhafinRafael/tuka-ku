@@ -1,0 +1,41 @@
+html, body {
+    height: 100vh;
+    background-color: #6A7487;
+}
+
+.area-logo {
+    position: static !important;
+    float: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 350px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    transform: none !important;
+
+}
+
+.area-logo > img,
+.area-logo > lottie-player,
+.area-logo > div {
+    margin-left: auto !important;
+    margin-right: auto !important;    
+    margin-top: 40% !important;
+}
+
+@media (max-width: 768px) {
+    .area-logo {
+        width: 264px !important;
+    }
+
+    .area-logo > img,
+    .area-logo > lottie-player,
+    .area-logo > div {
+        margin-left: auto !important;
+        margin-right: auto !important;    
+        margin-top: 90% !important;
+    }
+}

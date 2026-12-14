@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pembayaran</title>
 
+     <link rel="shortcut icon" href="favicon.svg">
+
     <link rel="stylesheet" href="css/style.css">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
@@ -71,6 +73,44 @@
         Pembayaran
     </b></a>
 </div>
+
+<script>
+    (function isiDataLokasiPesanan() {
+        const rawLokasi = localStorage.getItem("tukaku_lokasi_pesanan");
+        if (!rawLokasi) return;
+
+        try {
+            const lokasi = JSON.parse(rawLokasi);
+            const fieldAlamat =
+                document.getElementById("alamat_input") ||
+                document.getElementById("input_alamat") ||
+                document.querySelector('textarea[placeholder*="Alamat"], input[placeholder*="Alamat"]');
+
+            if (fieldAlamat && lokasi.alamat) {
+                fieldAlamat.value = lokasi.alamat;
+                fieldAlamat.dispatchEvent(new Event("input", { bubbles: true }));
+                fieldAlamat.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+
+            // Opsional: jika ada elemen dengan id="koordinat_pesanan", ikut tampilkan lat & lng
+            const elKoord = document.getElementById("koordinat_pesanan");
+            if (elKoord && lokasi.lat !== undefined && lokasi.lng !== undefined) {
+                elKoord.textContent = `Koordinat: ${lokasi.lat}, ${lokasi.lng}`;
+            }
+
+            // Opsional: arahkan ikon pin di samping label "Alamat" ke halaman map.html
+            const linkPin = document.querySelector('a[href*="map"] i.fa-map-marker, i.fa-map-marker');
+            if (linkPin) {
+                const parentA = linkPin.closest("a");
+                if (parentA && (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#")) {
+                    parentA.setAttribute("href", "../TUKAKU_MAP/map.html");
+                }
+            }
+        } catch (err) {
+            console.error("Gagal memuat lokasi pesanan dari localStorage:", err);
+        }
+    })();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>

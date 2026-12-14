@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>halaman daftar 1</title>
 
+     <link rel="shortcut icon" href="favicon.svg">
+
     <link rel="stylesheet" href="style.css">
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
 
@@ -17,7 +18,7 @@
         <div class="bg-yellow ">
             <div uk-grid>
                 <div class="uk-width-1-6 uk-text-center icon-back">
-                    <i class="fa fa-chevron-left"></i>
+                    <i onclick="history.back()" class="fa fa-chevron-left"></i>
                 </div>
                 <div class="uk-width-5-6">
                     <h1 class="area-daftar"><b>DAFTAR</b></h1>
@@ -29,21 +30,21 @@
     <div class="area-checkbox">
         <div class="area-emailku uk-margin-center">
             <label class="area-email">Nama:</label>
-        <input type="text" class="uk-input" id="" name="nama" placeholder="Namaku" style="border-radius: 5px; display: block;">
+        <input type="text" class="uk-input" id="nama_input" name="nama" placeholder="Namaku" style="border-radius: 5px; display: block;">
         </div>
     </div>
 
     <div class="area-checkbox">
         <div class="area-emailku uk-margin-center">
             <label class="area-email">Nomor Hp:</label>
-        <input type="text" class="uk-input" id="password_input" name="no.hp" placeholder="Nomorku" style="border-radius: 5px; ">
+        <input type="text" class="uk-input" id="hp_input" name="no.hp" placeholder="Nomorku" style="border-radius: 5px; ">
         </div>
     </div>
 
     <div class="area-checkbox">
         <div class="area-emailku uk-margin-center">
             <label class="area-email">Emailku:</label>
-        <input type="text" class="uk-input" id="password_input" placeholder="Emailku" style="border-radius: 5px;">
+        <input type="text" class="uk-input" id="email_input" placeholder="Emailku" style="border-radius: 5px;">
         </div>
     </div>
 
@@ -55,7 +56,7 @@
     </div>
 
     <div class="area-button uk-text-center">
-        <a href="../TUKAKU_login/index.html" class="area-button-lanjut uk-button" onclick="login()">Lanjut</a>
+        <button type="button" class="area-button-lanjut uk-button" onclick="daftar()" id="daftar_button">Lanjut</button>
     </div>
 
     <div class="area-icon">
@@ -80,5 +81,62 @@
     <!-- UIkit JS -->
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCSpDIw7qJF7RdqKJK7e_0cqpj-AiPAQlA",
+            authDomain: "tukaku.firebaseapp.com",
+            projectId: "tukaku",
+            storageBucket: "tukaku.firebasestorage.app",
+            messagingSenderId: "576057668854",
+            appId: "1:576057668854:web:a693f8e2cd0c1d4d1628d7",
+            measurementId: "G-7B84HVHJFK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        async function daftar() {
+            const nama = document.getElementById("nama_input").value.trim();
+            const noHp = document.getElementById("hp_input").value.trim();
+            const email = document.getElementById("email_input").value.trim();
+            const password = document.getElementById("password_input").value;
+
+            if (!nama || !email || !password) {
+                alert("Nama, Email, dan Password wajib diisi.");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password minimal harus 6 karakter.");
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+                await updateProfile(userCredential.user, {
+                    displayName: nama
+                });
+
+                alert("Pendaftaran berhasil! Silakan masuk menggunakan akun barumu.");
+                window.location.href = "../TUKAKU_login/index.html";
+            } catch (error) {
+                console.error("Detail error daftar:", error.code, error.message);
+                alert("Gagal Daftar: " + error.code);
+            }
+        }
+
+        window.daftar = daftar;
+    </script>
+
     </body>
 </html>
