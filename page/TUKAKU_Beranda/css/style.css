@@ -8,21 +8,40 @@ html, body{
 }
 
 .area-header{
-  color: white;
-  padding: 20px 0px;
+  position: relative;
+  top: 120px;
+  z-index: 30 !important;
+  margin-bottom: -85px; /* sesuaikan angka minusnya dengan tinggi teks TUKAKU */
+  text-align: center;
+  transform: translateY(100px);
+}
+
+.area-header > h1{
+  display:inline-block;
+  margin: 0;
+  text-align: center;
+  justify-content: center;
+  color: white !important;
+  font-size: 100px;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  pointer-events: none;
+  text-shadow: 0px 4px 4px rgb(255, 242, 61, 0.60);
 }
 
 .uk-slideshow-items{
   border-radius: 15px !important;
   justify-content: center;
   align-items: center;
-  position: absolute;
-  transform: translateY(5px);
+  position: relative;
+  top: -145px;
   height: 100%;
   width: auto;
   display: block;
   box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.50);
+  z-index: 1;
+  margin-bottom: -100px;
 }
+
 
 .area-overlay::before {
     content: '';
@@ -58,6 +77,87 @@ html, body{
     z-index: 2; /* Pastikan teks berada di atas overlay */
 }
 
+.tukapay-card {
+    top: -90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background-color: #f7d500;
+    color: #1f1f1f;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-family: 'Roboto', sans-serif;
+}
+
+.tukapay-kiri {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tukapay-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tukapay-nominal {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tukapay-kanan {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.tukapay-badge {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.tukapay-aksi {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-saldo {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-saldo:active {
+    transform: scale(0.97);
+}
+
+.btn-topup {
+    background-color: #1c1c1c;
+    color: #f7d500;
+}
+
+.btn-bayar {
+    background-color: #ffffff;
+    color: #1c1c1c;
+}
+
+
+
 .area-text {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -68,7 +168,7 @@ html, body{
 }
 
 .tukang {
-  color: #cfcfcf;
+  color: #ffffff;
   font-size: 18px;
   font-family: 'Poppins', sans-serif;
   margin-top: 50px;
@@ -92,11 +192,41 @@ html, body{
   
 }
 
-.pilih {
+.pilihan {
   color: #FFFFFF;
   font-size: 14px;
   font-family: 'Poppins', sans-serif;
+  margin-bottom: 250px;
 }
+
+.area-title-card > h4{
+  padding-top: 10px !important;
+  color: #FFFFFF;
+}
+
+
+
+.uk-margin-remove{
+  color: black;
+}
+
+.text-bawahnya-atas{
+  color: black !important;
+}
+
+
+.title-slider {
+  margin-top: 0px;
+}
+
+.area-pilihan{
+  margin-top: 20px;
+  margin-bottom: 80px !important;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+
 
 .navbar {
   transform: translateX(12px);
@@ -125,31 +255,6 @@ html, body{
   width: 100%;
 }
 
-.area-title-card {
-  padding-top: 10px !important;
-}
-
-.uk-margin-remove{
-  color: black;
-}
-
-.text-bawahnya-atas{
-  color: black !important;
-}
-
-
-.title-slider {
-  margin-top: 0px;
-}
-
-.area-pilihan{
-  margin-top: 20px;
-  margin-bottom: 80px !important;
-  margin-left: 15px;
-  margin-right: 15px;
-}
-
-
 
 
 @media (max-width: 768px) {
@@ -160,24 +265,36 @@ html, body{
   overflow-x: hidden;
 }
 
+.area-header {
+    position: relative;
+    top: -30px;
+    z-index: 30;
+    text-align: center;
+    pointer-events: none;
+  }
+
 .area-header > h1{
-  display: flex;
+  display: inline-block;
   position: relative;
   justify-content: center;
   color: white !important;
   font-size: 50px;
   font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  margin-top: 5px;
-  z-index: 2 !important;
+  /* margin-top: 5px; */
+  z-index: 30 !important;
   text-shadow: 0px 4px 4px rgb(255, 242, 61, 0.60);
+}
+
+.area-slide{
+  height: 0;
 }
 
 .uk-slideshow-items{
   border-radius: 15px !important;
   justify-content: center;
   align-items: center;
-  position: absolute;
-  transform: translateY(-60px);
+  /* position: absolute; */
+  transform: translateY(80px);
   height: 100%;
   width: auto;
   display: block;
@@ -218,6 +335,88 @@ html, body{
     z-index: 2; /* Pastikan teks berada di atas overlay */
 }
 
+
+.tukapay-card {
+    position: relative ;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background-color: #f7d500;
+    color: #1f1f1f;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-family: 'Roboto', sans-serif;
+}
+
+.tukapay-kiri {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tukapay-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tukapay-nominal {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tukapay-kanan {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.tukapay-badge {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.tukapay-aksi {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-saldo {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-saldo:active {
+    transform: scale(0.97);
+}
+
+.btn-topup {
+    background-color: #1c1c1c;
+    color: #f7d500;
+}
+
+.btn-bayar {
+    background-color: #ffffff;
+    color: #1c1c1c;
+}
+
+
 .area-text {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -238,7 +437,7 @@ html, body{
 .area-image-card > img{
   object-fit: cover;
   border-radius: 30px;
-  width: 40%;  
+  width: 60%;  
   background-color: #ffffff;
   background-radius: 10px;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
@@ -262,7 +461,7 @@ html, body{
   transform: translateX(6%);
   transition: transform 0.3s ease-in-out;
   overflow: hidden;
-  background-color: hsl(56, 100%, 62%);
+  background-color: rgb(255, 242, 61);
   position: fixed;
   bottom: 25px;
   width: 90%;
@@ -303,17 +502,79 @@ html, body{
 
 .area-pilihan{
   margin-top: 20px;
-  margin-bottom: 80px !important;
   margin-left: 15px;
   margin-right: 15px;
 }
+
+
+.area-bawah{
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    height: 10px;
+    width: 350px;
+    margin-top: -200px;
+    z-index: 45;
+    transform: translateX(35px) !important;
+    transform: translateY(-40px);
+}
+
+
+.area-tukashop,
+.area-borongan {
+  flex: 1 1 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 10px;
+  background-color: hsl(56, 100%, 62%);
+  color: #1c1c1c;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.area-tukashop > img,
+.area-borongan > img{
+  display: block;
+  flex-shrink: 0;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0;
+  object-fit: contain;
+}
+
+.area-tukashop > span,
+.area-borongan > span{
+  /* display: inline-block; */
+  width: auto !important;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.area-borongan > img{
+  width: 20% !important;
+  height: auto !important;
+}
+
+.area-borongan > span{
+  transform: translateY(-15px);
+}
+
+
 
 }
 
 
 .glass-effect {
     /* 1. Warna dasar putih dengan opasitas rendah (15%) */
-    background: hsl(56, 100%, 62%,0.6);
+    background: rgba(255, 242, 61, 0.6);
     
     /* 2. Efek blur untuk background di belakang elemen ini */
     backdrop-filter: blur(12px);

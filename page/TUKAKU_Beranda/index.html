@@ -84,7 +84,30 @@
               </div>
               </div>
           </div>
+
+          <!-- area saldo -->
+      <div class="tukapay-card">
+    <div class="tukapay-kiri">
+        <div class="tukapay-header">
+            <i class="fa fa-credit-card" aria-hidden="true"></i>
+            <span>Saldo TukaPay</span>
+        </div>
+        <div class="tukapay-nominal" id="saldo_tukapay_teks">Rp 250.000</div>
+    </div>
+
+    <div class="tukapay-kanan">
+        <span class="tukapay-badge">Aktif</span>
+        <div class="tukapay-aksi">
+            <button type="button" id="btn_topup_saldo" class="btn-saldo btn-topup">Top Up</button>
+            <button type="button" id="btn_bayar_saldo" class="btn-saldo btn-bayar">Bayar</button>
+        </div>
+    </div>
+</div>
+
+      <div >
+
       </div>
+
       <div class="area-text">
           <div class="area-tukang">
               <div class="uk-grid-collapse">
@@ -153,7 +176,7 @@
               <a href="../TUKAKU_Pemesanan_kayu/index.html?tukang=kayu">
                 <div class="" uk-grid>
                   <div class="uk-width-1-1 area-image-card">
-                    <img src="../../images/menu 3.png" >
+                    <img src="../../images/kayu.png" >
                   </div>
                   <div class="uk-width-1-1 uk-margin-remove area-title-card">
                     <h4 class="pilih">kayu</h4>
@@ -166,7 +189,7 @@
             <a href="../TUKAKU_Pemesanan_las/index.html?tukang=las">
               <div class="" uk-grid>
                <div class="uk-width-1-1  area-image-card">
-                 <img src="../../images/menu 1.png">
+                 <img src="../../images/las.png">
                </div>
                <div class="uk-width-1-1 uk-margin-remove area-title-card">
                  <h4 class="pilih">Las</h4>
@@ -179,7 +202,7 @@
             <a href="../TUKAKU_Pemesanan_sumur/index.html?tukang=sumur">
             <div class="" uk-grid>
                 <div class="uk-width-1-1  area-image-card">
-                    <img src="../../images/menu 2.png">
+                    <img src="../../images/sumur.png">
                 </div> 
                 <div class="uk-width-1-1 uk-margin-remove area-title-card">
                     <h4 class="pilih">Sumur</h4>
@@ -192,7 +215,7 @@
             <a href="../TUKAKU_Pemesanan_arsitektur/index.html?tukang=arsitektur">
             <div class="" uk-grid>
                 <div class="uk-width-1-1  area-image-card">
-                    <img src="../../images/menu 4.png">
+                    <img src="../../images/arsitek.png">
                 </div>  
                 <div class="uk-width-1-1 uk-margin-remove area-title-card">
                     <h4 class="pilih">Arsitektur</h4>
@@ -204,7 +227,20 @@
 
       </div>
 
-     
+
+      <div class="area-bawah uk-grid uk-center">
+        <div  class="area-borongan">
+          <img class="uk-width-1-1 uk-grid" src="../../images/borongan.png" alt="">
+          <span class="uk-width-1-1 uk-grid">BORONGAN</span>
+        </div>
+      
+        <div class="area-tukashop ">
+          <img class="uk-width-1-1 uk-grid" src="../../images/shop.png" alt="">
+          <span>TUKASHOP</span>
+        </div>
+        
+      </div>
+        
 
     </main>
     <!-- menu -->
@@ -232,6 +268,84 @@
       </div>
     </div>
       
+
+    <script>
+      (function kelolaSaldoTukaPay() {
+        const KEY_SALDO = "tukaku_saldo_tukapay";
+        const saldoAwal = 250000;
+
+        function ambilSaldo() {
+            const raw = localStorage.getItem(KEY_SALDO);
+            if (raw === null) {
+                localStorage.setItem(KEY_SALDO, String(saldoAwal));
+                return saldoAwal;
+            }
+            const angka = Number(raw);
+            return Number.isNaN(angka) ? saldoAwal : angka;
+        }
+
+        function formatRupiah(angka) {
+            return "Rp " + Number(angka).toLocaleString("id-ID");
+        }
+
+        function renderSaldo() {
+            const elSaldo = document.getElementById("saldo_tukapay_teks");
+            if (elSaldo) {
+                elSaldo.textContent = formatRupiah(ambilSaldo());
+            }
+        }
+
+        document.getElementById("btn_topup_saldo")?.addEventListener("click", () => {
+            const inputNominal = prompt("Masukkan nominal Top Up (Rp):", "50000");
+            if (inputNominal === null) return;
+
+            const tambah = parseInt(inputNominal.replace(/\D/g, ""), 10);
+            if (!tambah || tambah <= 0) {
+                alert("Nominal Top Up tidak valid.");
+                return;
+            }
+
+            const saldoBaru = ambilSaldo() + tambah;
+            localStorage.setItem(KEY_SALDO, String(saldoBaru));
+            renderSaldo();
+        });
+
+        document.getElementById("btn_bayar_saldo")?.addEventListener("click", () => {
+            // Ambil nominal tagihan dari sesi pesanan jika ada, atau tanya nominal pembayaran
+            let tagihan = 0;
+            try {
+                const sesi = JSON.parse(localStorage.getItem("tukaku_sesi_pesanan") || "{}");
+                tagihan = Number(sesi.hargaSesi || 0);
+            } catch (_) {
+                tagihan = 0;
+            }
+
+            if (!tagihan) {
+                const inputBayar = prompt("Masukkan nominal pembayaran (Rp):", "100000");
+                if (inputBayar === null) return;
+                tagihan = parseInt(inputBayar.replace(/\D/g, ""), 10) || 0;
+            }
+
+            const saldoSaatIni = ambilSaldo();
+            if (tagihan <= 0) {
+                alert("Tidak ada nominal pembayaran yang diproses.");
+                return;
+            }
+
+            if (saldoSaatIni < tagihan) {
+                alert(`Saldo tidak cukup. Saldo kamu ${formatRupiah(saldoSaatIni)}, butuh ${formatRupiah(tagihan)}.`);
+                return;
+            }
+
+            const sisaSaldo = saldoSaatIni - tagihan;
+            localStorage.setItem(KEY_SALDO, String(sisaSaldo));
+            renderSaldo();
+            alert(`Pembayaran sebesar ${formatRupiah(tagihan)} berhasil!`);
+        });
+
+        renderSaldo();
+    })();
+    </script>
     
 
     <!-- UIkit JS -->
