@@ -87,14 +87,14 @@
                 <div class="area-checkbox">
                     <div class="area-emailku uk-margin-center">
                         <label class="area-email" for="email_input">Emailku:</label>
-                    <input type="text" class="uk-input" id="email_input" placeholder="Emailku" style="border-radius: 5px;">
+                    <input type="text" class="uk-input" id="daftar_email" placeholder="Emailku" style="border-radius: 5px;">
                     </div>
                 </div>
 
                 <div class="area-checkbox">
                     <div class="area-emailku uk-margin-center">
                         <label class="area-password" for="password_input">Password:</label>
-                    <input type="password" class="uk-input" id="password_input" placeholder="Passwordku" style="border-radius: 5px;">
+                    <input type="password" class="uk-input" id="daftar_pw" placeholder="Passwordku" style="border-radius: 5px;">
                     </div>
                 </div>
 
@@ -218,8 +218,8 @@
 
             const namaEl = document.getElementById("nama_input");
             const hpEl = document.getElementById("hp_input");
-            const emailEl = document.getElementById("email_input");
-            const passwordEl = document.getElementById("password_input");
+            const emailEl = document.getElementById("daftar_email");
+            const passwordEl = document.getElementById("daftar_pw");
 
             if (!namaEl || !hpEl || !emailEl || !passwordEl) {
                 console.error("Elemen input daftar tidak ditemukan:", { namaEl, hpEl, emailEl, passwordEl });
