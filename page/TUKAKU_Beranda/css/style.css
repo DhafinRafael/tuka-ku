@@ -515,7 +515,7 @@ html, body{
     width: 350px;
     margin-top: -200px;
     z-index: 45;
-    transform: translateX(35px) !important;
+    transform: translateX(4%) !important;
     transform: translateY(-40px);
     bottom: 80px;
 }
