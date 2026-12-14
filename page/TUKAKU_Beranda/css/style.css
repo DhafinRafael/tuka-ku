@@ -504,20 +504,22 @@ html, body{
   margin-top: 20px;
   margin-left: 15px;
   margin-right: 15px;
+  margin-bottom: 0%;
 }
 
 
 .area-bawah{
-    display: flex;
     gap: 20px;
+    position:static;
+    display: flex;
     flex-direction: row;
-    height: 10px;
-    width: 350px;
+    height: auto;
     margin-top: -200px;
-    z-index: 45;
-    transform: translateX(10%) !important;
-    transform: translateY(-40px);
-    bottom: 80px;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 24px;
+    margin-bottom: 100px;
+    padding: 0 4px;
 }
 
 
@@ -567,7 +569,6 @@ html, body{
 .area-borongan > span{
   transform: translateY(-15px);
 }
-
 
 
 }
