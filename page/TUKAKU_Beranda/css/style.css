@@ -514,7 +514,6 @@ html, body{
     display: flex;
     flex-direction: row;
     height: auto;
-    margin-top: -200px;
     align-items: center !important;
     justify-content: center !important;
     margin-top: 24px;
