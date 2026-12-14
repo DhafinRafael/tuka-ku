@@ -221,7 +221,7 @@ html, body{
 
 .area-pilihan{
   margin-top: 20px;
-  margin-bottom: 80px !important;
+  margin-bottom: 30px !important;
   margin-left: 15px;
   margin-right: 15px;
 }
@@ -500,12 +500,6 @@ html, body{
   margin-top: 0px;
 }
 
-.area-pilihan{
-  margin-top: 20px;
-  margin-left: 15px;
-  margin-right: 15px;
-  margin-bottom: 0%;
-}
 
 
 .area-bawah{
@@ -518,7 +512,7 @@ html, body{
     align-items: center !important;
     justify-content: center !important;
     margin-top: 24px;
-    margin-bottom: 100px;
+    bottom: 500px;
     padding: 0 4px;
     box-sizing: border-box;
 }
@@ -538,6 +532,7 @@ html, body{
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   cursor: pointer;
+  padding: 0px 0px 0px 20px;
 }
 
 .area-tukashop > img,
