@@ -6,18 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sukses Pembayaran</title>
 
-     <link rel="shortcut icon" href="images/favicon.svg">
-
-    <!-- memanggil css -->
+    <link rel="shortcut icon" href="images/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
-    <!-- memanggil uikit -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
-    <!-- memanggil font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
 </head>
 <body>
-    
+
     <div class="uk-grid-large">
         <div class="bg-yellow ">
             <div uk-grid>
@@ -26,7 +21,6 @@
                 </div>
                 <div class="uk-width-5-6 area-title-chat">
                     <h1 class="area-chat"><b>PEMBAYARAN</b></h1>
-                    
                 </div>
             </div>
         </div>
@@ -45,7 +39,7 @@
                 </div>
             </div>
             <div class="area-garis">
-                <hr class="garis" >
+                <hr class="garis">
             </div>
 
             <div class="uk-width-1-1">
@@ -54,108 +48,265 @@
                         <p class="title-pembayaran"><b>Total Pembayaran</b></p>
                     </div>
                     <div class="uk-width-1-2 area-total-pembayaran">
-                        <p class="total-pembayaran"><b>Rp. 268.500,00</b></p>
+                        <p class="total-pembayaran" id="sukses_total_pembayaran"><b>-</b></p>
                     </div>
                     <div class="uk-width-1-2 area-title-kode-pemesanan">
                         <p class="title-pembayaran"><b>Kode Pemesanan</b></p>
                     </div>
                     <div class="uk-width-1-2 area-kode">
-                        <p class="total-pembayaran"><b>#qwbd870</b></p>
+                        <p class="total-pembayaran" id="sukses_kode_pemesanan"><b>-</b></p>
                     </div>
                     <div class="uk-width-1-2 area-title-cara-pembayaran">
                         <p class="title-pembayaran"><b>Cara Pembayaran</b></p>
                     </div>
                     <div class="uk-width-1-2 area-cara-pembayaran">
-                        <p class="total-pembayaran"><b>Bank Transfer</b></p>
+                        <p class="total-pembayaran" id="sukses_cara_pembayaran"><b>-</b></p>
                     </div>
                 </div>
             </div>
 
-                
-                <div class="uk-width-1-1 area-content-struk">
-                    <div class="area-header-struk">
-                        <div uk-grid >
-                            <div class="uk-width-1-4">
-                                <img src="images/tukaku-logo.png" class="logo-tuka">
-                            </div>
-                            <div class="uk-width-3-4 area-title-struk">
-                                <h4 class="title-struk"><b>TUKAKU</b></h4>
-                            </div>
+            <div class="uk-width-1-1 area-content-struk">
+                <div class="area-header-struk">
+                    <div uk-grid>
+                        <div class="uk-width-1-4">
+                            <img src="images/tukaku-logo.png" class="logo-tuka">
+                        </div>
+                        <div class="uk-width-3-4 area-title-struk">
+                            <h4 class="title-struk"><b>TUKAKU</b></h4>
                         </div>
                     </div>
+                </div>
 
-                    <div class="area-bg-struk">
-                        <div uk-grid >
-                            <div class="uk-width-1-1">
+                <div class="area-bg-struk">
+                    <div uk-grid>
+                        <div class="uk-width-1-1">
                             <p class="text-struk-1"><b>Halo,</b></p>
                             <p class="text-struk-2">berikut ini adalah informasi transaksi anda di <b>TUKAKU</b></p>
-                            </div>
-                            <div class="uk-width-1-1 area-detail-struk">
-                                <div class="bg-detail-struk">
-                                    <div class="uk-overflow-auto">
-                                        <table class="uk-table area-table">
-                                            <tbody>
-                                                <tr>
-                                                    <td colspan="2"><center><b>Transaksi Berhasil</b></center></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Tanggal</td>
-                                                    <td class="value-struk ">15 Agustus 2021</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="border-bottom-struk">Nomor Referensi</td>
-                                                    <td class="value-struk border-bottom-struk">37590</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Sumber Dana</td>
-                                                    <td class="value-struk">0156.01.xxxxxx.50.9</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Jenis Transaksi</td>
-                                                    <td class="value-struk">Transfer Bank Lain</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Tujuan Bank</td>
-                                                    <td class="value-struk">Bank BCA</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Nomor Tujuan</td>
-                                                    <td class="value-struk">2654678903562790</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="border-bottom-struk">Nama Tujuan</td>
-                                                    <td class="value-struk border-bottom-struk">TUKAKU</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Nominal</td>
-                                                    <td class="value-struk">Rp. 262.000,0</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="border-bottom-struk">Biaya Admin</td>
-                                                    <td class="value-struk border-bottom-struk">Rp. 262.000,00</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Total</td>
-                                                    <td class="value-struk">Rp. 268.500,00</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                        </div>
+                        <div class="uk-width-1-1 area-detail-struk">
+                            <div class="bg-detail-struk">
+                                <div class="uk-overflow-auto">
+                                    <table class="uk-table area-table">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2"><center><b>Transaksi Berhasil</b></center></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tanggal</td>
+                                                <td class="value-struk" id="struk_tanggal">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border-bottom-struk">Nomor Referensi</td>
+                                                <td class="value-struk border-bottom-struk" id="struk_referensi">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Layanan & Tukang</td>
+                                                <td class="value-struk" id="struk_layanan">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jadwal & Sesi</td>
+                                                <td class="value-struk" id="struk_jadwal_sesi">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jenis Transaksi</td>
+                                                <td class="value-struk" id="struk_jenis_transaksi">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Kode Pembayaran / Tujuan</td>
+                                                <td class="value-struk" id="struk_nomor_tujuan">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border-bottom-struk">Nama Tujuan</td>
+                                                <td class="value-struk border-bottom-struk">TUKAKU</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border-bottom-struk">Nominal</td>
+                                                <td class="value-struk border-bottom-struk" id="struk_nominal">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total</td>
+                                                <td class="value-struk" id="struk_total">-</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            
+            </div>
+
         </div>
     </div>
-    
+
     <div class="navbar">
-        <a href="../TUKAKU_keranjang/index.html" class="uk-button uk-button-secondary area-button-navbar "><b>
+        <a href="../TUKAKU_keranjang/index.html" id="btn_lihat_riwayat_perjalanan" class="uk-button uk-button-secondary area-button-navbar "><b>
             Lihat Pemesanan Tukang
         </b></a>
     </div>
 
+    <script>
+        (function initSuksesPembayaran() {
+            const KEY_SESI = "tukaku_sesi_pesanan";
+            const KEY_RIWAYAT = "tukaku_riwayat_pesanan";
+            const KEY_TUKANG = "tukaku_tukang_terpilih";
+            const KEY_PREV = "tukaku_halaman_sebelumnya";
+
+            const bulanIndo = [
+                "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+            ];
+
+            function formatRupiah(angka) {
+                return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+            }
+
+            function formatTanggalIndo(isoOrDate) {
+                const d = isoOrDate ? new Date(isoOrDate) : new Date();
+                if (Number.isNaN(d.getTime())) return String(isoOrDate || "-");
+                return `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()}`;
+            }
+
+            function parseAngka(val) {
+                if (typeof val === "number") return Number.isNaN(val) ? 0 : val;
+                if (!val) return 0;
+                const n = Number(String(val).replace(/[^\d.-]/g, ""));
+                return Number.isNaN(n) ? 0 : n;
+            }
+
+            let sesi = {};
+            let tkg = {};
+            let riwayat = [];
+
+            try { sesi = JSON.parse(localStorage.getItem(KEY_SESI) || "{}") || {}; } catch (_) {}
+            try { tkg = JSON.parse(localStorage.getItem(KEY_TUKANG) || "{}") || {}; } catch (_) {}
+            try {
+                const parsed = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || "[]");
+                if (Array.isArray(parsed)) riwayat = parsed;
+            } catch (_) {}
+
+            const kodeAktif = sesi.kode || sesi.id || "";
+            const dariRiwayat = riwayat.find(
+                (item) =>
+                    ((kodeAktif && (item.kode === kodeAktif || item.id === kodeAktif)) || !kodeAktif) &&
+                    (item.sudahBayar === true || item.status === "diperjalanan" || item.status === "selesai")
+            );
+
+            const dataFinal = (sesi && (sesi.sudahBayar === true || sesi.status === "diperjalanan" || sesi.status === "selesai"))
+                ? sesi
+                : (dariRiwayat || null);
+
+            const kodeValid = Boolean(dataFinal && (dataFinal.kode || dataFinal.id));
+            const sudahTerbayar = Boolean(
+                dataFinal &&
+                (dataFinal.sudahBayar === true || dataFinal.status === "diperjalanan" || dataFinal.status === "selesai")
+            );
+
+            if (!kodeValid || !sudahTerbayar) {
+                alert("Pembayaran belum terkonfirmasi. Silakan selesaikan pembayaran terlebih dahulu.");
+                window.location.href = "../TUKAKU_Pembayaran/index.html";
+                return;
+            }
+
+            const kodePesanan = dataFinal.kode || dataFinal.id;
+            const totalBayar = parseAngka(dataFinal.totalPembayaran ?? dataFinal.harga ?? dataFinal.hargaSesi);
+            const metode = String(dataFinal.metodePembayaran || "TUKAPAY");
+            const angkaKode = String(kodePesanan).replace(/\D/g, "") || "870";
+            const nomorReferensi = dataFinal.nomorReferensi || ("37" + angkaKode.padStart(3, "0"));
+
+            let nomorTujuan = "2654678903562790";
+            if (metode === "Virtual Account") {
+                nomorTujuan = dataFinal.kodeVA || ("88081" + angkaKode.padStart(10, "0"));
+            } else if (metode === "QRIS") {
+                nomorTujuan = `QRIS-${kodePesanan}`;
+            } else if (metode === "TUKAPAY") {
+                nomorTujuan = "Saldo TUKAPAY";
+            } else if (metode === "OVO") {
+                nomorTujuan = "OVO TUKAKU";
+            } else if (metode === "Tunai") {
+                nomorTujuan = "Tunai di Lokasi";
+            }
+
+            const daftarLayanan = Array.isArray(dataFinal.layanan) && dataFinal.layanan.length > 0
+                ? dataFinal.layanan.join(", ")
+                : (dataFinal.detailLayanan || "Layanan Tukang");
+            const namaTukang = String(dataFinal.namaTukang || tkg.namaTukang || "RAHARDI").toUpperCase();
+            const ratingTukang = Number(dataFinal.rating ?? tkg.rating ?? 5);
+            const sesiTeks = dataFinal.sesi ? String(dataFinal.sesi).toUpperCase() : "-";
+            const tanggalJadwal = dataFinal.tanggal || "-";
+            const waktuBayar = dataFinal.dibayarPada || new Date().toISOString();
+
+            // // [TAMBAHAN] Simpan pesanan dengan status "diperjalanan" ke riwayat & sesi
+            const pesananPerjalanan = {
+                ...dataFinal,
+                id: kodePesanan,
+                kode: kodePesanan,
+                namaTukang: namaTukang,
+                rating: ratingTukang,
+                layanan: Array.isArray(dataFinal.layanan) ? dataFinal.layanan : [],
+                detailLayanan: dataFinal.detailLayanan || "",
+                alamat: dataFinal.alamat || "",
+                tanggal: tanggalJadwal,
+                sesi: dataFinal.sesi || "",
+                harga: totalBayar,
+                hargaSesi: totalBayar,
+                totalPembayaran: totalBayar,
+                metodePembayaran: metode,
+                nomorReferensi: nomorReferensi,
+                status: "diperjalanan",
+                statusPerjalanan: "diperjalanan",
+                sudahBayar: true,
+                dibayarPada: waktuBayar
+            };
+
+            localStorage.setItem(KEY_SESI, JSON.stringify(pesananPerjalanan));
+
+            const idx = riwayat.findIndex((item) => (item.id || item.kode) === kodePesanan);
+            if (idx !== -1) {
+                riwayat[idx] = { ...riwayat[idx], ...pesananPerjalanan };
+            } else {
+                riwayat.unshift(pesananPerjalanan);
+            }
+            localStorage.setItem(KEY_RIWAYAT, JSON.stringify(riwayat));
+
+            // // [TAMBAHAN] Catat halaman asal sebelum membuka halaman Riwayat
+            document.getElementById("btn_lihat_riwayat_perjalanan")?.addEventListener("click", function () {
+                localStorage.setItem(KEY_PREV, window.location.href);
+            });
+
+            document.getElementById("sukses_total_pembayaran").innerHTML = `<b>${formatRupiah(totalBayar)}</b>`;
+            document.getElementById("sukses_kode_pemesanan").innerHTML = `<b>${kodePesanan}</b>`;
+            document.getElementById("sukses_cara_pembayaran").innerHTML = `<b>${metode}</b>`;
+
+            document.getElementById("struk_tanggal").textContent = formatTanggalIndo(waktuBayar);
+            document.getElementById("struk_referensi").textContent = nomorReferensi;
+            document.getElementById("struk_layanan").textContent = `${daftarLayanan} • ${namaTukang} (${ratingTukang}★)`;
+            document.getElementById("struk_jadwal_sesi").textContent = `${tanggalJadwal} (${sesiTeks})`;
+            document.getElementById("struk_jenis_transaksi").textContent = metode;
+            document.getElementById("struk_nomor_tujuan").textContent = nomorTujuan;
+            document.getElementById("struk_nominal").textContent = formatRupiah(totalBayar);
+            document.getElementById("struk_total").textContent = formatRupiah(totalBayar);
+        })();
+
+        if (window.TukakuNotif && typeof window.TukakuNotif.kirim === "function") {
+        const kode = (document.getElementById("sukses_kode_pesanan")?.textContent || "#TKK83913").trim();
+        const ref = (document.getElementById("struk_referensi")?.textContent || "").trim();
+        const totalTeX = (document.getElementById("sukses_total_bayar")?.textContent || "Rp 220.000").trim();
+        const metode = (document.getElementById("sukses_cara_bayar")?.textContent || "TUKAPAY").trim();
+        const nominal = Number(totalTeX.replace(/[^\d]/g, "")) || 0;
+
+        window.TukakuNotif.kirim({
+            tipe: "pembayaran",
+            judul: "Pembayaran Berhasil",
+            pesan: `Pembayaran pesanan ${kode} sebesar ${totalTeX} via ${metode} berhasil.`,
+            nominal: nominal,
+            kodePesanan: kode,
+            syncKey: `BAYAR_SUKSES_${kode}_${ref}_${nominal}`
+    });
+}
+    </script>
+
+    <script src="../TUKAKU_Notifikasi/tukaku-notif.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
 </body>

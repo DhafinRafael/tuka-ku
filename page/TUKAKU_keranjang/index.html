@@ -6,97 +6,247 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pilih Tukang</title>
 
-     <link rel="shortcut icon" href="images/favicon.svg">
+    <link rel="shortcut icon" href="images/favicon.svg">
 
     <link rel="stylesheet" href="css/style.css">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
 </head>
 <body>
-    
-    
 
     <div class="bg-yellow ">
         <div uk-grid>
             <div class="uk-width-1-6 uk-text-center icon-back">
-
                 <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-chevron-left"></i></a>
-
             </div>
             <div class="uk-width-5-6 area-title-chat">
-                <h1 class="area-pilih-tukang"><b>KERANJANG</b></h1>
-                
+                <h1 class="area-pilih-tukang"><b>RIWAYAT</b></h1>
             </div>
         </div>
     </div>
 
-
-<div class="uk-container">
-    <div uk-grid>
-        <div class="uk-width-1-1">
-            <div uk-grid>
-                
-                    <div class="uk-width-1-3">
-                        <div class="area-img-user">
-                            <!-- Area Image -->
-                            <img src="images/gambar tukang bangunan.jpg">
-                        </div>
-                    </div>
-                    <div class="uk-width-2-3 area-container-user">
-                        <div class="area-user">
-                            <!-- Area Content -->
-                            <!-- Akan ada 2 div untuk nama user & untuk isi preview chat -->
-                            <div class="area-nama-tukang">
-                                <a href="#nama-tukang"><b>Rahardi</b></a>
-                            </div>
-                            <div class="area-rating">
-                                <i class="fa fa-star" style="color:#EBE04C"></i> 
-                                <i class="fa fa-star" style="color:#EBE04C"></i>
-                                <i class="fa fa-star" style="color:#EBE04C"></i>
-                                <i class="fa fa-star" style="color:#EBE04C"></i>
-                                <i class="fa fa-star" style="color:#EBE04C"></i>
-                            </div>
-                            <div class="area-jarak">
-                                <p>Belum Bayar ></p>
-                            </div>
-                        </div>
-                    </div>
-                   
-                
-            </div>
-            <hr class="area-border-chat"/>
-        </div>
+    <!-- Baris Tab Filter Status -->
+    <div class="riwayat-tabs" role="tablist">
+        <button type="button" class="riwayat-tab is-active" data-tab="belum-bayar">
+            Belum Bayar
+        </button>
+        <!-- // [REVISI] Label tab diganti menjadi Berjalan (data-tab tetap diperjalanan agar sinkron) -->
+        <button type="button" class="riwayat-tab" data-tab="diperjalanan">
+            Berjalan
+        </button>
+        <button type="button" class="riwayat-tab" data-tab="selesai">
+            Selesai
+        </button>
     </div>
-</div>
 
- <div class="navbar glass-effect">
-      <div uk-grid>
-        <div class="uk-width-1-5">
-          <i class="fa fa-bell" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i>
-        </div>
+    <div class="uk-container uk-padding-small" style="padding-bottom: 110px;">
+        <div id="daftar_riwayat_pesanan"></div>
+    </div>
 
-        <div class="uk-width-1-5">
+    <div class="navbar glass-effect">
+        <div uk-grid>
+            <div class="uk-width-1-5">
+                <i class="fa fa-bell" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i>
+            </div>
+
+            <div class="uk-width-1-5">
                 <a href="../TUKAKU_CHAT/index.html"><i class="fa fa-commenting" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i></a>
-        </div>
+            </div>
 
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i></a>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i></a>
+            </div>
+
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_keranjang/index.html"><i class="fa fa-shopping-cart" style="font-size: 24px; color: #000000;"></i></a>
+            </div>
+
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Profile/index.html"><i class="fa fa-user" style="font-size: 24px; color: #CFCFCF;"></i></a>
+            </div>
         </div>
-  
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_keranjang/index.html"><i class="fa fa-shopping-cart" style="font-size: 24px; color: #000000;"></i></a>
-        </div>
-          
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_Profile/index.html"><i class="fa fa-user" style="font-size: 24px; color: #CFCFCF;"></i></a>
-        </div>
-      </div>
     </div>
 
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+    <script>
+        (function kelolaRiwayatPesanan() {
+            const KEY_RIWAYAT = "tukaku_riwayat_pesanan";
+            const KEY_SESI = "tukaku_sesi_pesanan";
+            const KEY_SALDO = "tukaku_saldo_tukapay";
 
+            let tabAktif = "belum-bayar";
+
+            function formatRupiah(angka) {
+                return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+            }
+
+            // // [TAMBAHAN] Normalisasi item pesanan & sinkronkan status "diperjalanan" dari tukaku_sesi_pesanan
+            function normalisasiItemRiwayat(item, sesiFallback) {
+                const kodeItem = item.id || item.kode || (sesiFallback && (sesiFallback.id || sesiFallback.kode)) || ("ORD-" + Date.now());
+                const statusAsli = String(item.status || (item.sudahBayar === true ? "diperjalanan" : "belum-bayar")).toLowerCase();
+                const hargaItem = Number(item.totalPembayaran ?? item.harga ?? item.hargaSesi ?? (sesiFallback && sesiFallback.hargaSesi) ?? 100000);
+
+                return {
+                    ...item,
+                    id: kodeItem,
+                    kode: item.kode || kodeItem,
+                    namaTukang: String(item.namaTukang || (sesiFallback && sesiFallback.namaTukang) || "RAHARDI").toUpperCase(),
+                    foto: item.foto || (sesiFallback && sesiFallback.foto) || "images/gambar tukang bangunan.jpg",
+                    rating: Number(item.rating ?? (sesiFallback && sesiFallback.rating) ?? 5),
+                    harga: hargaItem,
+                    status: statusAsli === "selesai" ? "selesai" : (statusAsli === "diperjalanan" || statusAsli === "berjalan" || item.sudahBayar === true ? "diperjalanan" : "belum-bayar")
+                };
+            }
+
+            function ambilDaftarRiwayat() {
+                let daftarHasil = [];
+                let sesiObj = null;
+                try { sesiObj = JSON.parse(localStorage.getItem(KEY_SESI) || "null"); } catch (_) {}
+
+                const tersimpan = localStorage.getItem(KEY_RIWAYAT);
+                if (tersimpan) {
+                    try {
+                        const parsed = JSON.parse(tersimpan);
+                        if (Array.isArray(parsed)) {
+                            daftarHasil = parsed.map((it) => normalisasiItemRiwayat(it, sesiObj));
+                        }
+                    } catch (_) {}
+                }
+
+                if (daftarHasil.length === 0) {
+                    if (sesiObj && (sesiObj.namaTukang || sesiObj.hargaSesi || sesiObj.totalPembayaran || sesiObj.id || sesiObj.kode)) {
+                        daftarHasil.push(normalisasiItemRiwayat(sesiObj, sesiObj));
+                    }
+                } else if (sesiObj && (sesiObj.id || sesiObj.kode)) {
+                    const kodeSesi = sesiObj.id || sesiObj.kode;
+                    const itemSesiNorm = normalisasiItemRiwayat(sesiObj, sesiObj);
+                    const idxSesi = daftarHasil.findIndex((it) => (it.id || it.kode) === kodeSesi);
+                    if (idxSesi !== -1) {
+                        if (itemSesiNorm.status === "diperjalanan" || itemSesiNorm.status === "selesai") {
+                            daftarHasil[idxSesi] = { ...daftarHasil[idxSesi], ...itemSesiNorm };
+                        }
+                    } else if (itemSesiNorm.status === "diperjalanan" || itemSesiNorm.status === "selesai" || itemSesiNorm.harga > 0) {
+                        daftarHasil.unshift(itemSesiNorm);
+                    }
+                }
+
+                const unik = new Map();
+                daftarHasil.forEach((it) => {
+                    const key = it.id || it.kode;
+                    if (key && !unik.has(key)) {
+                        unik.set(key, it);
+                    }
+                });
+                daftarHasil = Array.from(unik.values());
+
+                localStorage.setItem(KEY_RIWAYAT, JSON.stringify(daftarHasil));
+                return daftarHasil;
+            }
+
+            function simpanDaftarRiwayat(daftar) {
+                localStorage.setItem(KEY_RIWAYAT, JSON.stringify(daftar));
+            }
+
+            function buatBintangHTML(jumlah) {
+                const total = Math.max(1, Math.min(5, Number(jumlah) || 5));
+                let html = "";
+                for (let i = 0; i < total; i++) {
+                    html += `<i class="fa fa-star" aria-hidden="true" style="display:inline-block; width:auto;"></i>`;
+                }
+                return html;
+            }
+
+            function labelStatus(status) {
+                if (status === "belum-bayar") return "Belum Bayar &rsaquo;";
+                if (status === "diperjalanan" || status === "berjalan") return "Berjalan"; // // [REVISI]
+                return "Selesai";
+            }
+
+            window.bayarPesananRiwayat = function (idPesanan) {
+                const daftar = ambilDaftarRiwayat();
+                const idx = daftar.findIndex((item) => item.id === idPesanan);
+                if (idx === -1) return;
+
+                const item = daftar[idx];
+                const saldoSaatIni = Number(localStorage.getItem(KEY_SALDO) || 250000);
+                const tagihan = Number(item.harga || 0);
+
+                if (saldoSaatIni < tagihan) {
+                    alert(`Saldo TukaPay tidak cukup. Saldo ${formatRupiah(saldoSaatIni)}, butuh ${formatRupiah(tagihan)}.`);
+                    return;
+                }
+
+                localStorage.setItem(KEY_SALDO, String(saldoSaatIni - tagihan));
+                daftar[idx].status = "diperjalanan";
+                daftar[idx].sudahBayar = true;
+                simpanDaftarRiwayat(daftar);
+                alert(`Pembayaran ${formatRupiah(tagihan)} berhasil. Pesanan masuk ke tab Berjalan.`); // // [REVISI]
+                renderRiwayat();
+            };
+
+            function renderRiwayat() {
+                const wadah = document.getElementById("daftar_riwayat_pesanan");
+                if (!wadah) return;
+
+                const semua = ambilDaftarRiwayat();
+                const filtered = semua.filter((item) => item.status === tabAktif);
+
+                if (filtered.length === 0) {
+                    wadah.innerHTML = `
+                        <div style="text-align:center; color:#e5e9f0; padding:32px 12px; font-family:'Poppins',sans-serif; font-size:13px;">
+                            Belum ada pesanan pada tab ini.
+                        </div>
+                    `;
+                    return;
+                }
+
+                wadah.innerHTML = filtered
+                    .map((item) => {
+                        let tombolAksiTambahan = "";
+                        if (item.status === "belum-bayar") {
+                            tombolAksiTambahan = `
+                                <button type="button" onclick="bayarPesananRiwayat('${item.id}')"
+                                    style="margin-top:4px; background:#f7d500; color:#1c1c1c; border:none; border-radius:6px; padding:3px 8px; font-size:10px; font-weight:700; cursor:pointer;">
+                                    Bayar (${formatRupiah(item.harga)})
+                                </button>
+                            `;
+                        }
+
+                        return `
+                            <div class="riwayat-card" data-status="${item.status}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#ffffff; color:#1c1c1c; border-radius:10px; padding:10px 12px; margin-bottom:10px; width:100%; box-sizing:border-box; overflow:hidden;">
+                                <div style="width:54px; height:54px; border-radius:8px; overflow:hidden; flex-shrink:0;">
+                                    <img src="${item.foto}" alt="${item.namaTukang}" onerror="this.src='images/gambar tukang bangunan.jpg'" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                </div>
+                                <div style="flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+                                    <a href="#nama-tukang" style="color:#1c1c1c; text-decoration:none; font-size:13px; font-weight:700; line-height:1.2;">${item.namaTukang}</a>
+                                    <div style="display:flex; align-items:center; gap:2px; color:#f5b400; font-size:11px; line-height:1.2; white-space:nowrap;">${buatBintangHTML(item.rating)}</div>
+                                    <span style="display:block; color:#444444; font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; line-height:1.25; white-space:nowrap;">${labelStatus(item.status)}</span>
+                                    <div>${tombolAksiTambahan}</div>
+                                </div>
+                                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; flex-shrink:0;">
+                                    <a href="#telp" aria-label="Telepon" style="color:#1c1c1c; font-size:15px; line-height:1;"><i class="fa fa-phone"></i></a>
+                                    <a href="../TUKAKU_CHAT/index.html" aria-label="Pesan" style="color:#1c1c1c; font-size:15px; line-height:1;"><i class="fa fa-comment"></i></a>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .join("");
+            }
+
+            document.querySelectorAll(".riwayat-tab").forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll(".riwayat-tab").forEach((t) => t.classList.remove("is-active"));
+                    tab.classList.add("is-active");
+                    tabAktif = tab.dataset.tab;
+                    renderRiwayat();
+                });
+            });
+
+            renderRiwayat();
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
 </body>
 </html>

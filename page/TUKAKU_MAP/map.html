@@ -39,9 +39,18 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         const STORAGE_KEY_LOKASI = "tukaku_lokasi_pesanan";
+        const STORAGE_KEY_RETURN = "tukaku_return_pemesanan"; // // [TAMBAHAN]
         const defaultLatLng = [-6.9932, 110.4203];
 
-        const map = L.map("map").setView(defaultLatLng, 14);
+        // // [REVISI] Ambil elemen berdasarkan ID dengan getElementById
+        const elMap = document.getElementById("map"); // // [TAMBAHAN]
+        const elAlamat = document.getElementById("teks_alamat_terpilih");
+        const elKoordinat = document.getElementById("teks_koordinat_terpilih");
+        const btnKonfirmasi = document.getElementById("btn_konfirmasi_lokasi");
+        const inputCari = document.getElementById("pac-input");
+        const pemesanan = document.getElementById("tukakuPemesanan"); // // [REVISI]
+
+        const map = L.map(elMap || "map").setView(defaultLatLng, 14); // // [REVISI]
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -52,11 +61,6 @@
             .bindPopup("Geser pin atau klik peta untuk ubah lokasi")
             .openPopup();
 
-        const elAlamat = document.getElementById("teks_alamat_terpilih");
-        const elKoordinat = document.getElementById("teks_koordinat_terpilih");
-        const btnKonfirmasi = document.getElementById("btn_konfirmasi_lokasi");
-        const inputCari = document.getElementById("pac-input");
-
         let dataLokasiAktif = {
             alamat: "",
             lat: defaultLatLng[0],
@@ -64,8 +68,8 @@
         };
 
         async function ambilAlamatDariKoordinat(lat, lng) {
-            elKoordinat.textContent = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
-            elAlamat.textContent = "Mengambil alamat...";
+            if (elKoordinat) elKoordinat.textContent = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`; // // [REVISI]
+            if (elAlamat) elAlamat.textContent = "Mengambil alamat..."; // // [REVISI]
 
             let alamatHasil = `Koordinat ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
             try {
@@ -88,7 +92,7 @@
                 lng: Number(lng.toFixed(6))
             };
 
-            elAlamat.textContent = dataLokasiAktif.alamat;
+            if (elAlamat) elAlamat.textContent = dataLokasiAktif.alamat; // // [REVISI]
             localStorage.setItem(STORAGE_KEY_LOKASI, JSON.stringify(dataLokasiAktif));
         }
 
@@ -109,30 +113,32 @@
             perbaruiTitik(e.latlng.lat, e.latlng.lng, false);
         });
 
-        inputCari.addEventListener("keydown", async (e) => {
-            if (e.key !== "Enter") return;
-            e.preventDefault();
-            const query = inputCari.value.trim();
-            if (!query) return;
+        if (inputCari) { // // [TAMBAHAN]
+            inputCari.addEventListener("keydown", async (e) => {
+                if (e.key !== "Enter") return;
+                e.preventDefault();
+                const query = inputCari.value.trim();
+                if (!query) return;
 
-            elAlamat.textContent = "Mencari lokasi...";
-            try {
-                const res = await fetch(
-                    `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`
-                );
-                const hasil = await res.json();
-                if (Array.isArray(hasil) && hasil.length > 0) {
-                    const lat = parseFloat(hasil[0].lat);
-                    const lon = parseFloat(hasil[0].lon);
-                    perbaruiTitik(lat, lon, true);
-                } else {
-                    elAlamat.textContent = "Lokasi tidak ditemukan. Coba kata kunci lain.";
+                if (elAlamat) elAlamat.textContent = "Mencari lokasi..."; // // [REVISI]
+                try {
+                    const res = await fetch(
+                        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`
+                    );
+                    const hasil = await res.json();
+                    if (Array.isArray(hasil) && hasil.length > 0) {
+                        const lat = parseFloat(hasil[0].lat);
+                        const lon = parseFloat(hasil[0].lon);
+                        perbaruiTitik(lat, lon, true);
+                    } else if (elAlamat) {
+                        elAlamat.textContent = "Lokasi tidak ditemukan. Coba kata kunci lain."; // // [REVISI]
+                    }
+                } catch (err) {
+                    console.error("Gagal mencari lokasi:", err);
+                    if (elAlamat) elAlamat.textContent = "Terjadi kesalahan saat mencari lokasi."; // // [REVISI]
                 }
-            } catch (err) {
-                console.error("Gagal mencari lokasi:", err);
-                elAlamat.textContent = "Terjadi kesalahan saat mencari lokasi.";
-            }
-        });
+            });
+        }
 
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
@@ -147,10 +153,23 @@
             perbaruiTitik(defaultLatLng[0], defaultLatLng[1], false);
         }
 
-        btnKonfirmasi.addEventListener("click", () => {
-            localStorage.setItem(STORAGE_KEY_LOKASI, JSON.stringify(dataLokasiAktif));
-            window.location.href = "../TUKAKU_Pemesanan/index.html";
-        });
+        // // [REVISI] Klik tombol konfirmasi berdasarkan ID, simpan lokasi, dan arahkan ke halaman pemesanan yang valid
+        const tombolKonfirmasiById = document.getElementById("btn_konfirmasi_lokasi"); // // [TAMBAHAN]
+        if (tombolKonfirmasiById) { // // [TAMBAHAN]
+            tombolKonfirmasiById.addEventListener("click", () => { // // [REVISI]
+                const dataTersimpan = {
+                    ...dataLokasiAktif,
+                    alamat: (elAlamat && elAlamat.textContent && !elAlamat.textContent.startsWith("Mengambil") && !elAlamat.textContent.startsWith("Geser"))
+                        ? elAlamat.textContent.trim()
+                        : dataLokasiAktif.alamat
+                }; // // [TAMBAHAN]
+                localStorage.setItem(STORAGE_KEY_LOKASI, JSON.stringify(dataTersimpan)); // // [REVISI]
+
+                const urlAsal = localStorage.getItem(STORAGE_KEY_RETURN); // // [TAMBAHAN]
+                const hrefTargetId = pemesanan ? pemesanan.getAttribute("href") : ""; // // [TAMBAHAN]
+                window.location.href = urlAsal || hrefTargetId || "../TUKAKU_Pemesanan_ac/index.html"; // // [REVISI]
+            }); // // [REVISI]
+        } // // [TAMBAHAN]
     </script>
 
     <!-- UIkit JS -->

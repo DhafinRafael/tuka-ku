@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,65 +6,276 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>chat</title>
 
-     <link rel="shortcut icon" href="images/favicon.svg">
+    <link rel="shortcut icon" href="images/favicon.svg">
 
     <link rel="stylesheet" href="css/style.css">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
 </head>
 <body>
-    
-    
+
 <div class="uk-grid-large">
-    <div class="bg-yellow ">
+    <div class="bg-yellow " style="position: relative; z-index: 10;">
         <div uk-grid>
-            <div class="uk-width-1-6 uk-text-center icon-back">
-                <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-chevron-left"></i></a>
+            <div class="uk-width-1-6 uk-text-center icon-back" onclick="kembaliKeHalamanSebelumnya(event)" style="position: relative; z-index: 50; padding-top: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <a href="index.html" id="btn_back_room" aria-label="Kembali" onclick="kembaliKeHalamanSebelumnya(event)" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #000000; text-decoration: none; font-size: 20px; cursor: pointer;">
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                </a>
             </div>
-            <div class="uk-width-5-6 area-title-chat">
-                <h1 class="area-chat">CHAT</h1>
-                
+            <div class="uk-width-5-6 area-title-chat" style="position: relative; z-index: 1; pointer-events: none;">
+                <h1 class="area-chat" id="room_header_nama">RAHARDI</h1>
             </div>
         </div>
     </div>
 </div>
 
-<div class="uk-container">
+<div class="uk-container" style="padding-bottom: 95px;">
     <div uk-grid>
         <div class="uk-width-1-1">
+            <!-- Info tukang menggunakan struktur kartu template asli -->
             <div uk-grid>
-                
-                    <div class="uk-width-1-3">
-                        <div class="area-img-user">
-                            <!-- Area Image -->
-                            <img src="images/gambar tukang bangunan.jpg">
+                <div class="uk-width-1-3">
+                    <div class="area-img-user">
+                        <img id="room_foto_tukang" src="images/gambar tukang bangunan.jpg" onerror="this.src='images/gambar tukang bangunan.jpg'">
+                    </div>
+                </div>
+                <div class="uk-width-2-3 area-container-user">
+                    <div class="area-user">
+                        <div class="area-time-user">
+                            <p id="room_kode_pesanan">#qwbd870</p>
+                        </div>
+                        <div class="area-nama-user">
+                            <a href="#" onclick="return false;"><b id="room_nama_tukang">Rahardi</b></a>
+                        </div>
+                        <div class="area-chat-user">
+                            <p id="room_status_teks">Status: Berjalan</p>
                         </div>
                     </div>
-                    <div class="uk-width-2-3 area-container-user">
-                        <div class="area-user">
-                            <!-- Area Content -->
-                            <!-- Akan ada 2 div untuk nama user & untuk isi preview chat -->
-                            <div class="area-time-user">
-                                <p>12.00 PM</p>
-                            </div>
-                            <div class="area-nama-user">
-                                <a href="#"><b>Rahardi</b></a>
-                            </div>
-                            <div class="area-chat-user">
-                                <p>Baik kak</p>
-                            </div>
-                        </div>
-                    </div>
-                   
-                
+                </div>
             </div>
             <hr class="area-border-chat"/>
+
+            <!-- Area daftar percakapan -->
+            <div id="room_list_pesan" style="max-height: 50vh; overflow-y: auto; padding: 6px 0;"></div>
         </div>
     </div>
 </div>
 
+<!-- Form kirim pesan -->
+<form id="room_form_chat" style="position: fixed; bottom: 0; left: 0; right: 0; background: #FFF23D; padding: 10px 12px; display: flex; gap: 8px; box-sizing: border-box;">
+    <input type="text" id="room_input_pesan" class="uk-input" placeholder="Tulis pesan..." autocomplete="off" style="border-radius: 8px; font-size: 13px;">
+    <button type="submit" id="room_btn_kirim" class="uk-button uk-button-secondary" style="border-radius: 8px; padding: 0 16px;"><b>Kirim</b></button>
+</form>
+
+<script>
+// Fungsi global untuk kembali ke halaman sebelumnya
+function kembaliKeHalamanSebelumnya(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    const referrer = document.referrer;
+    const isSameOrigin = referrer && referrer.startsWith(window.location.origin);
+
+    if (isSameOrigin && referrer !== window.location.href) {
+        window.location.href = referrer;
+    } else if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+    return false;
+}
+
+(function initRoomChatTukaku() {
+    const KEY_RIWAYAT = "tukaku_riwayat_pesanan";
+    const KEY_SESI = "tukaku_sesi_pesanan";
+    const KEY_PESAN = "tukaku_chat_pesan";
+    const KEY_CHAT_AKTIF = "tukaku_chat_aktif_id";
+
+    // Filter privasi: menyamarkan nomor HP user maupun tukang
+    function samarkanNomorHP(teks) {
+        const asli = String(teks || "");
+        const bersih = asli.replace(/(\+62|62|0)[\s-]?8[\d\s-]{7,13}|\b\d{4}[\s-]?\d{4}[\s-]?\d{2,6}\b/g, "[Nomor HP disembunyikan]");
+        return { teks: bersih, adaNomor: bersih !== asli };
+    }
+
+    function jamSekarang() {
+        return new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function normalisasiStatus(item) {
+        const st = String(item.status || item.statusPerjalanan || "").toLowerCase().trim();
+        if (st === "selesai") return "selesai";
+        if (st === "diperjalanan" || st === "berjalan" || item.sudahBayar === true) return "diperjalanan";
+        return "belum-bayar";
+    }
+
+    function ambilPesananAktif() {
+        const idAktif = localStorage.getItem(KEY_CHAT_AKTIF) || "";
+        let riwayat = [];
+        let sesi = null;
+
+        try {
+            const r = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || "[]");
+            if (Array.isArray(r)) riwayat = r;
+        } catch (_) {}
+        try {
+            sesi = JSON.parse(localStorage.getItem(KEY_SESI) || "null");
+        } catch (_) {}
+
+        const semua = [];
+        if (sesi && (sesi.id || sesi.kode || sesi.namaTukang)) semua.push(sesi);
+        riwayat.forEach((it) => semua.push(it));
+
+        const terpilih = (idAktif && semua.find((it) => (it.id || it.kode) === idAktif))
+            || semua.find((it) => {
+                const st = normalisasiStatus(it);
+                return st === "diperjalanan" || st === "selesai";
+            })
+            || semua[0]
+            || {
+                id: "DEFAULT-CHAT",
+                namaTukang: "Rahardi",
+                foto: "images/gambar tukang bangunan.jpg",
+                status: "selesai"
+            };
+
+        const namaMentah = String(terpilih.namaTukang || "Rahardi").trim();
+        const namaRapi = namaMentah ? (namaMentah.charAt(0).toUpperCase() + namaMentah.slice(1).toLowerCase()) : "Rahardi";
+
+        return {
+            id: terpilih.id || terpilih.kode || "DEFAULT-CHAT",
+            namaTukang: namaRapi,
+            foto: terpilih.foto || "images/gambar tukang bangunan.jpg",
+            status: normalisasiStatus(terpilih)
+        };
+    }
+
+    function ambilLogPesan(idPesanan, statusPesanan) {
+        let semua = {};
+        try {
+            semua = JSON.parse(localStorage.getItem(KEY_PESAN) || "{}") || {};
+        } catch (_) {}
+
+        if (!Array.isArray(semua[idPesanan]) || semua[idPesanan].length === 0) {
+            semua[idPesanan] = [
+                { pengirim: "tukang", teks: "Baik kak", waktu: "12.00 PM" },
+                {
+                    pengirim: "sistem",
+                    teks: statusPesanan === "diperjalanan"
+                        ? "Status riwayat Berjalan. Dilarang memberikan nomor HP user maupun tukang di dalam chat."
+                        : "Status riwayat Selesai. Sesi chat telah berakhir.",
+                    waktu: jamSekarang()
+                }
+            ];
+            localStorage.setItem(KEY_PESAN, JSON.stringify(semua));
+        }
+        return { semua, log: semua[idPesanan] };
+    }
+
+    function renderRoom() {
+        const pesanan = ambilPesananAktif();
+        const isBerjalan = pesanan.status === "diperjalanan";
+        const { log } = ambilLogPesan(pesanan.id, pesanan.status);
+
+        document.getElementById("room_header_nama").textContent = pesanan.namaTukang.toUpperCase();
+        document.getElementById("room_nama_tukang").textContent = pesanan.namaTukang;
+        document.getElementById("room_foto_tukang").src = pesanan.foto;
+        document.getElementById("room_kode_pesanan").textContent = pesanan.id;
+        document.getElementById("room_status_teks").textContent = isBerjalan
+            ? "Status: Berjalan (Chat Aktif)"
+            : "Status: Selesai (Sesi Chat Berakhir)";
+
+        const listEl = document.getElementById("room_list_pesan");
+        listEl.innerHTML = log.map((m) => {
+            const aman = samarkanNomorHP(m.teks).teks;
+            if (m.pengirim === "user") {
+                return `
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+                        <div style="background:#FFF23D; color:#1c1c1c; padding:8px 12px; border-radius:10px; max-width:78%; font-size:13px; word-break:break-word;">
+                            <div>${aman}</div>
+                            <div style="font-size:10px; opacity:0.7; text-align:right; margin-top:2px;">${m.waktu || ""}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (m.pengirim === "sistem") {
+                return `
+                    <div style="text-align:center; margin:8px 0;">
+                        <span style="display:inline-block; background:rgba(255,255,255,0.88); color:#1c1c1c; font-size:11px; padding:5px 10px; border-radius:8px;">
+                            ${aman}
+                        </span>
+                    </div>
+                `;
+            }
+            return `
+                <div style="display:flex; justify-content:flex-start; margin-bottom:8px;">
+                    <div style="background:#ffffff; color:#1c1c1c; padding:8px 12px; border-radius:10px; max-width:78%; font-size:13px; word-break:break-word;">
+                        <div>${aman}</div>
+                        <div style="font-size:10px; opacity:0.7; text-align:right; margin-top:2px;">${m.waktu || ""}</div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        listEl.scrollTop = listEl.scrollHeight;
+
+        const inputEl = document.getElementById("room_input_pesan");
+        const btnEl = document.getElementById("room_btn_kirim");
+        if (isBerjalan) {
+            inputEl.disabled = false;
+            btnEl.disabled = false;
+            inputEl.placeholder = "Tulis pesan (tanpa nomor HP)...";
+        } else {
+            inputEl.disabled = true;
+            btnEl.disabled = true;
+            inputEl.placeholder = "Sesi chat telah berakhir (Selesai)";
+        }
+    }
+
+    document.getElementById("room_form_chat")?.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const pesanan = ambilPesananAktif();
+        if (pesanan.status !== "diperjalanan") return;
+
+        const inputEl = document.getElementById("room_input_pesan");
+        const mentah = (inputEl.value || "").trim();
+        if (!mentah) return;
+
+        const cek = samarkanNomorHP(mentah);
+        const dataPesan = ambilLogPesan(pesanan.id, pesanan.status);
+
+        dataPesan.log.push({
+            pengirim: "user",
+            teks: cek.teks,
+            waktu: jamSekarang()
+        });
+
+        if (cek.adaNomor) {
+            dataPesan.log.push({
+                pengirim: "sistem",
+                teks: "Nomor HP user maupun tukang tidak boleh diberikan di dalam chat.",
+                waktu: jamSekarang()
+            });
+        } else {
+            dataPesan.log.push({
+                pengirim: "tukang",
+                teks: "Baik kak, siap dikerjakan.",
+                waktu: jamSekarang()
+            });
+        }
+
+        dataPesan.semua[pesanan.id] = dataPesan.log;
+        localStorage.setItem(KEY_PESAN, JSON.stringify(dataPesan.semua));
+        inputEl.value = "";
+        renderRoom();
+    });
+
+    renderRoom();
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>

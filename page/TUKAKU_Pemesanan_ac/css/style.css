@@ -261,3 +261,83 @@ textarea {
     color: black !important;
 }
 
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* // [REVISI] Beri ruang kiri-kanan konsisten pada kontainer utama */
+  .area-content .uk-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* // [TAMBAHAN] Cegah uk-grid melebar melewati batas kontainer di layar sempit */
+  .area-content [uk-grid] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .area-content [uk-grid] > * {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* // [REVISI] Samakan lebar & jarak seluruh input, textarea, dan select */
+  .area-textarea,
+  #alamat_input,
+  #detail_layanan_input,
+  .uk-input,
+  #datepicker_tukaku,
+  .rating-select-box,
+  #rating_tukang_select {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* // [REVISI] Batasi tinggi textarea agar proporsional */
+  .area-textarea,
+  #alamat_input,
+  #detail_layanan_input {
+    height: 76px !important;
+    min-height: 76px !important;
+    padding: 8px 10px !important;
+    margin-top: 10px !important;
+    border-radius: 8px !important;
+    resize: none !important;
+  }
+
+  /* // [TAMBAHAN] Rapikan tampilan dropdown rating tukang */
+  #rating_tukang_select {
+    padding: 8px 10px !important;
+    border-radius: 8px !important;
+    border: 1px solid #d0d0d0 !important;
+    background-color: #ffffff !important;
+    color: #1c1c1c !important;
+    font-size: 13px !important;
+  }
+
+  /* // [REVISI] Rapikan kotak ringkasan tarif sesi */
+  .area-ringkasan-harga {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 14px !important;
+    margin-bottom: 95px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 12px 14px !important;
+    border-radius: 10px !important;
+    background-color: #ffffff !important;
+    color: #1c1c1c !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}

@@ -6,31 +6,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pembayaran</title>
 
-     <link rel="shortcut icon" href="favicon.svg">
-
+    <link rel="shortcut icon" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .uk-container.uk-container-large {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+            box-sizing: border-box !important;
+        }
+
+        .uk-container.uk-container-large > [uk-grid] {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        .uk-container.uk-container-large > [uk-grid] > * {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .uk-container.uk-container-large [uk-grid] > .area-title-total-pembayaran,
+        .uk-container.uk-container-large [uk-grid] > .area-title-kode-pemesanan {
+            width: 50% !important;
+            text-align: left !important;
+            box-sizing: border-box !important;
+        }
+
+        .uk-container.uk-container-large [uk-grid] > .area-total-pembayaran,
+        .uk-container.uk-container-large [uk-grid] > .area-kode-pemesanan {
+            width: 50% !important;
+            text-align: right !important;
+            box-sizing: border-box !important;
+        }
+
+        .title-pembayaran,
+        .total-pembayaran,
+        .title-kode,
+        .kode {
+            margin: 10px 0 !important;
+        }
+
+        .select-pembayaran {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            border-radius: 8px !important;
+        }
+    </style>
 </head>
 <body>
-    
-    
+
 <div class="uk-grid-large">
     <div class="bg-yellow ">
         <div uk-grid>
             <div class="uk-width-1-6 uk-text-center icon-back">
-                <a href="../TUKAKU_Pemesanan/index.html"><i class="fa fa-chevron-left"></i></a>
+                <a href="#" id="btn_back_pembayaran" aria-label="Kembali"><i class="fa fa-chevron-left"></i></a>
             </div>
             <div class="uk-width-5-6 area-title-chat">
                 <h1 class="area-chat"><b>PEMBAYARAN</b></h1>
-                
             </div>
         </div>
     </div>
 </div>
-
 
 <div class="uk-container uk-container-large">
     <div uk-grid>
@@ -40,7 +86,7 @@
                     <p class="title-pembayaran"><b>Total Pembayaran</b></p>
                 </div>
                 <div class="uk-width-1-2 area-total-pembayaran">
-                    <p class="total-pembayaran"><b>Rp. 524.000</b></p>
+                    <p class="total-pembayaran" id="total_pembayaran_teks"><b>-</b></p>
                 </div>
             </div>
         </div>
@@ -51,64 +97,303 @@
                     <p class="title-kode"><b>Kode Pemesanan</b></p>
                 </div>
                 <div class="uk-width-1-2 area-kode-pemesanan">
-                    <p class="kode"><b>#qwbd870</b></p>
+                    <p class="kode" id="kode_pemesanan_teks"><b>#qwbd870</b></p>
                 </div>
             </div>
         </div>
 
         <div class="uk-width-1-1">
-            <select class="uk-select select-pembayaran">
-              <option value="">Cara Pembayaran</option>
-              <option value="TUKAPAY">TUKAPAY</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="OVO">OVO</option>
-              <option value="Tunai">Tunai</option>
+            <select class="uk-select select-pembayaran" id="metode_pembayaran_select">
+                <option value="">Cara Pembayaran</option>
+                <option value="TUKAPAY">TUKAPAY</option>
+                <option value="Virtual Account">Virtual Account</option>
+                <option value="QRIS">QRIS</option>
+                <option value="OVO">OVO</option>
+                <option value="Tunai">Tunai</option>
             </select>
-          </div>
+        </div>
+
+        <div class="uk-width-1-1 uk-margin-small-top" style="padding-bottom: 95px;">
+            <div id="panel_metode_pembayaran" style="display: none; background: #ffffff; color: #1c1c1c; padding: 14px; border-radius: 10px;"></div>
+        </div>
     </div>
 </div>
 
 <div class="navbar">
-    <a href="../TUKAKU_Sukses_Pembayaran/index.html" class="uk-button uk-button-secondary area-button-navbar "><b>
+    <a href="#" id="btn_konfirmasi_pembayaran" class="uk-button uk-button-secondary area-button-navbar "><b>
         Pembayaran
     </b></a>
 </div>
 
 <script>
-    (function isiDataLokasiPesanan() {
-        const rawLokasi = localStorage.getItem("tukaku_lokasi_pesanan");
-        if (!rawLokasi) return;
+    (function initHalamanPembayaran() {
+        const KEY_PREV = "tukaku_halaman_sebelumnya";
+        const KEY_SESI = "tukaku_sesi_pesanan";
+        const KEY_RIWAYAT = "tukaku_riwayat_pesanan";
+        const KEY_TUKANG = "tukaku_tukang_terpilih";
+        const SALDO_KEYS = [
+            "tukaku_saldo_tukapay",
+            "saldo_tukapay",
+            "tukapay_saldo",
+            "tukaku_user_saldo"
+        ];
 
-        try {
-            const lokasi = JSON.parse(rawLokasi);
-            const fieldAlamat =
-                document.getElementById("alamat_input") ||
-                document.getElementById("input_alamat") ||
-                document.querySelector('textarea[placeholder*="Alamat"], input[placeholder*="Alamat"]');
+        if (document.referrer && document.referrer !== window.location.href) {
+            localStorage.setItem(KEY_PREV, document.referrer);
+        }
 
-            if (fieldAlamat && lokasi.alamat) {
-                fieldAlamat.value = lokasi.alamat;
-                fieldAlamat.dispatchEvent(new Event("input", { bubbles: true }));
-                fieldAlamat.dispatchEvent(new Event("change", { bubbles: true }));
+        function jalankanBack() {
+            const prevUrl = localStorage.getItem(KEY_PREV);
+            if (prevUrl && prevUrl !== window.location.href) {
+                window.location.href = prevUrl;
+                return;
             }
-
-            // Opsional: jika ada elemen dengan id="koordinat_pesanan", ikut tampilkan lat & lng
-            const elKoord = document.getElementById("koordinat_pesanan");
-            if (elKoord && lokasi.lat !== undefined && lokasi.lng !== undefined) {
-                elKoord.textContent = `Koordinat: ${lokasi.lat}, ${lokasi.lng}`;
+            if (document.referrer && document.referrer !== window.location.href) {
+                window.location.href = document.referrer;
+                return;
             }
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+            window.location.href = "../TUKAKU_Pemesanan_ac/index.html";
+        }
 
-            // Opsional: arahkan ikon pin di samping label "Alamat" ke halaman map.html
-            const linkPin = document.querySelector('a[href*="map"] i.fa-map-marker, i.fa-map-marker');
-            if (linkPin) {
-                const parentA = linkPin.closest("a");
-                if (parentA && (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#")) {
-                    parentA.setAttribute("href", "../TUKAKU_MAP/map.html");
+        document.addEventListener("click", function (e) {
+            const backTarget = e.target.closest("#btn_back_pembayaran, .icon-back a, .icon-back i");
+            if (backTarget) {
+                e.preventDefault();
+                e.stopPropagation();
+                jalankanBack();
+            }
+        });
+
+        function formatRupiah(angka) {
+            return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+        }
+
+        function parseAngka(val) {
+            if (typeof val === "number") return Number.isNaN(val) ? 0 : val;
+            if (!val) return 0;
+            const n = Number(String(val).replace(/[^\d.-]/g, ""));
+            return Number.isNaN(n) ? 0 : n;
+        }
+
+        function ambilSaldoTukaPay() {
+            for (const key of SALDO_KEYS) {
+                const raw = localStorage.getItem(key);
+                if (raw !== null && raw !== "") {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (typeof parsed === "number" && !Number.isNaN(parsed)) {
+                            return { saldo: parsed, key };
+                        }
+                        if (parsed && typeof parsed === "object" && parsed.saldo !== undefined) {
+                            return { saldo: Number(parsed.saldo) || 0, key };
+                        }
+                    } catch (_) {
+                        const bersih = Number(String(raw).replace(/[^\d.-]/g, ""));
+                        if (!Number.isNaN(bersih)) {
+                            return { saldo: bersih, key };
+                        }
+                    }
                 }
             }
-        } catch (err) {
-            console.error("Gagal memuat lokasi pesanan dari localStorage:", err);
+            return { saldo: 0, key: "tukaku_saldo_tukapay" };
         }
+
+        function simpanSaldoTukaPay(saldoBaru, keyDipakai) {
+            const targetKey = keyDipakai || "tukaku_saldo_tukapay";
+            localStorage.setItem(targetKey, String(Math.max(0, Number(saldoBaru) || 0)));
+        }
+
+        function adaInputDariPemesanan(sesiObj, tukangObj) {
+            const hasSesi = Boolean(
+                sesiObj &&
+                (sesiObj.sesi ||
+                    sesiObj.sesiPengerjaan ||
+                    parseAngka(sesiObj.hargaSesi) > 0 ||
+                    parseAngka(sesiObj.harga) > 0 ||
+                    parseAngka(sesiObj.totalPembayaran) > 0 ||
+                    parseAngka(sesiObj.total) > 0 ||
+                    sesiObj.tanggal ||
+                    sesiObj.alamat ||
+                    sesiObj.detailLayanan ||
+                    (Array.isArray(sesiObj.layanan) && sesiObj.layanan.length > 0))
+            );
+            const hasTukang = Boolean(tukangObj && (tukangObj.namaTukang || tukangObj.rating !== undefined));
+            return hasSesi || hasTukang;
+        }
+
+        function hitungHargaWaktu(sesiObj) {
+            if (!sesiObj) return 0;
+            const langsung = parseAngka(sesiObj.hargaSesi ?? sesiObj.harga_sesi ?? sesiObj.tarifSesi ?? sesiObj.harga);
+            if (langsung > 0) return langsung;
+
+            const s = String(sesiObj.sesi || sesiObj.sesiPengerjaan || sesiObj.waktu || "").toLowerCase().trim();
+            if (s.includes("seharian") || s.includes("08:00 - 17:00")) return 200000;
+            if (s.includes("pagi") || s.includes("sore") || s === "pagi_sore") return 100000;
+            return 0;
+        }
+
+        function hitungTambahanRating(ratingVal) {
+            const r = Number(ratingVal || 0);
+            if (!r) return 0;
+            if (r < 3) return 10000;
+            if (r > 3) return 20000;
+            return 0;
+        }
+
+        let sesi = {};
+        let tkg = {};
+        try { sesi = JSON.parse(localStorage.getItem(KEY_SESI) || "{}") || {}; } catch (_) {}
+        try { tkg = JSON.parse(localStorage.getItem(KEY_TUKANG) || "{}") || {}; } catch (_) {}
+
+        if (!adaInputDariPemesanan(sesi, tkg)) {
+            try {
+                const riwayat = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || "[]");
+                if (Array.isArray(riwayat) && riwayat.length > 0) {
+                    const kandidat = riwayat.find((item) => adaInputDariPemesanan(item, null)) || riwayat[0];
+                    if (kandidat) sesi = kandidat;
+                }
+            } catch (_) {}
+        }
+
+        const inputAda = adaInputDariPemesanan(sesi, tkg);
+        const kodePesanan = sesi.kode || sesi.id || "#qwbd870";
+        const ratingFinal = Number(tkg.rating ?? sesi.rating ?? 0);
+        const hargaWaktu = inputAda ? hitungHargaWaktu(sesi) : 0;
+        const tambahanRating = inputAda ? hitungTambahanRating(ratingFinal) : 0;
+        const totalDariSesi = inputAda ? parseAngka(sesi.totalPembayaran ?? sesi.total) : 0;
+        const totalPembayaran = inputAda
+            ? (totalDariSesi > 0 ? totalDariSesi : (hargaWaktu + tambahanRating))
+            : null;
+
+        const elTotal = document.getElementById("total_pembayaran_teks");
+        const elKode = document.getElementById("kode_pemesanan_teks");
+        if (elTotal) {
+            elTotal.innerHTML = totalPembayaran !== null ? `<b>${formatRupiah(totalPembayaran)}</b>` : "<b>-</b>";
+        }
+        if (elKode) {
+            elKode.innerHTML = `<b>${kodePesanan}</b>`;
+        }
+
+        const selectMetode = document.getElementById("metode_pembayaran_select");
+        const panelMetode = document.getElementById("panel_metode_pembayaran");
+
+        function buatKodeVirtualAccount(kode) {
+            const angka = String(kode || "").replace(/\D/g, "") || "870";
+            return "88081" + angka.padStart(10, "0");
+        }
+
+        function renderPanel(metode) {
+            if (!panelMetode) return;
+
+            if (metode === "TUKAPAY") {
+                const infoSaldo = ambilSaldoTukaPay();
+                const tagihanTeks = totalPembayaran !== null ? formatRupiah(totalPembayaran) : "-";
+                const cukupSaldo = totalPembayaran === null ? true : infoSaldo.saldo >= totalPembayaran;
+                panelMetode.style.display = "block";
+                panelMetode.innerHTML = `
+                    <div style="font-size: 12px; color: #555;">Saldo TukaPay Tersinkron</div>
+                    <div style="font-size: 18px; font-weight: 700; margin: 4px 0;">${formatRupiah(infoSaldo.saldo)}</div>
+                    <div style="font-size: 12px;">Total Pembayaran: <b>${tagihanTeks}</b></div>
+                    <div style="font-size: 12px; margin-top: 4px; color: ${cukupSaldo ? "#157347" : "#b02a37"};">
+                        ${cukupSaldo ? "Saldo TukaPay siap digunakan." : "Saldo TukaPay tidak mencukupi untuk tagihan ini."}
+                    </div>
+                `;
+            } else if (metode === "Virtual Account") {
+                const vaCode = buatKodeVirtualAccount(kodePesanan);
+                const tagihanTeks = totalPembayaran !== null ? formatRupiah(totalPembayaran) : "-";
+                panelMetode.style.display = "block";
+                panelMetode.innerHTML = `
+                    <div style="font-size: 12px; color: #555;">Kode Virtual Account</div>
+                    <div style="font-size: 18px; font-weight: 700; margin: 4px 0;">${vaCode}</div>
+                    <div style="font-size: 12px;">Nominal: <b>${tagihanTeks}</b></div>
+                `;
+            } else if (metode === "QRIS") {
+                const nominalQr = totalPembayaran !== null ? totalPembayaran : 0;
+                const qrData = encodeURIComponent(`TUKAKU|${kodePesanan}|${nominalQr}`);
+                const tagihanTeks = totalPembayaran !== null ? formatRupiah(totalPembayaran) : "-";
+                panelMetode.style.display = "block";
+                panelMetode.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-weight: 700; margin-bottom: 6px;">Barcode Pembayaran QRIS</div>
+                        <img alt="Barcode QRIS" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}" style="width: 180px; height: 180px; border: 1px solid #ddd; border-radius: 8px; padding: 6px; background: #fff;">
+                        <div style="font-size: 12px; margin-top: 6px;">${kodePesanan} • <b>${tagihanTeks}</b></div>
+                    </div>
+                `;
+            } else {
+                panelMetode.style.display = "none";
+                panelMetode.innerHTML = "";
+            }
+        }
+
+        selectMetode?.addEventListener("change", function () {
+            renderPanel(this.value);
+        });
+
+        document.getElementById("btn_konfirmasi_pembayaran")?.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            if (totalPembayaran === null) {
+                alert("Belum ada data pemesanan dari halaman sebelumnya.");
+                return;
+            }
+
+            const metode = selectMetode ? selectMetode.value : "";
+            if (!metode) {
+                alert("Silakan pilih cara pembayaran terlebih dahulu.");
+                return;
+            }
+
+            if (metode === "TUKAPAY") {
+                const infoSaldo = ambilSaldoTukaPay();
+                if (infoSaldo.saldo < totalPembayaran) {
+                    alert(`Saldo TukaPay tidak cukup (${formatRupiah(infoSaldo.saldo)}). Butuh ${formatRupiah(totalPembayaran)}.`);
+                    return;
+                }
+                simpanSaldoTukaPay(infoSaldo.saldo - totalPembayaran, infoSaldo.key);
+            }
+
+            const angkaKode = String(kodePesanan).replace(/\D/g, "") || "870";
+            const pesananTerbayar = {
+                ...sesi,
+                id: kodePesanan,
+                kode: kodePesanan,
+                namaTukang: String(tkg.namaTukang || sesi.namaTukang || "RAHARDI").toUpperCase(),
+                rating: ratingFinal || 5,
+                hargaSesi: hargaWaktu,
+                biayaRating: tambahanRating,
+                totalPembayaran: totalPembayaran,
+                harga: totalPembayaran,
+                metodePembayaran: metode,
+                kodeVA: buatKodeVirtualAccount(kodePesanan),
+                nomorReferensi: "37" + angkaKode.padStart(3, "0"),
+                status: "diperjalanan",
+                sudahBayar: true,
+                dibayarPada: new Date().toISOString()
+            };
+
+            localStorage.setItem(KEY_SESI, JSON.stringify(pesananTerbayar));
+
+            let riwayat = [];
+            try {
+                const raw = localStorage.getItem(KEY_RIWAYAT);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) riwayat = parsed;
+            } catch (_) {}
+
+            const idx = riwayat.findIndex((item) => (item.id || item.kode) === kodePesanan);
+            if (idx !== -1) {
+                riwayat[idx] = { ...riwayat[idx], ...pesananTerbayar };
+            } else {
+                riwayat.unshift(pesananTerbayar);
+            }
+            localStorage.setItem(KEY_RIWAYAT, JSON.stringify(riwayat));
+
+            window.location.href = "../TUKAKU_Sukses_Pembayaran/index.html";
+        });
     })();
 </script>
 

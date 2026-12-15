@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi - TUKAKU</title>
+
+    <link rel="shortcut icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        html, body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #6A7487;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-yellow {
+            background-color: #FFF23D;
+            color: #1c1c1c;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+        }
+
+        .header-kiri {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-back-notif {
+            color: #1c1c1c;
+            font-size: 20px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+        }
+
+        .judul-halaman-notif {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: #1c1c1c;
+            letter-spacing: 0.4px;
+        }
+
+        .btn-baca-semua {
+            background: #1c1c1c;
+            color: #FFF23D;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toolbar-notif {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px 4px 14px;
+            gap: 8px;
+        }
+
+        .btn-izin-hp {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .wadah-daftar-notif {
+            padding: 10px 14px 115px 14px;
+        }
+
+        @keyframes notifMasukBaru {
+            0% {
+                opacity: 0;
+                transform: translateY(-16px) scale(0.96);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(3px) scale(1.01);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulseBorderBaru {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 242, 61, 0.75);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(255, 242, 61, 0);
+            }
+        }
+
+        @keyframes tukakuSlideDown {
+            0% { opacity: 0; transform: translate(-50%, -24px) scale(0.95); }
+            70% { opacity: 1; transform: translate(-50%, 4px) scale(1.01); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        @keyframes tukakuBellRing {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(18deg); }
+            40% { transform: rotate(-16deg); }
+            60% { transform: rotate(12deg); }
+            80% { transform: rotate(-10deg); }
+        }
+
+        .tukaku-toast-notif {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            background: #1c1c1c;
+            color: #ffffff;
+            border-left: 5px solid #FFF23D;
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            z-index: 99999;
+            font-family: 'Poppins', sans-serif;
+            animation: tukakuSlideDown 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tukaku-bell-active {
+            animation: tukakuBellRing 0.8s ease-in-out 2;
+            color: #1c1c1c !important;
+        }
+
+        .tukaku-bell-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            line-height: 1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        .kartu-notif {
+            background: #ffffff;
+            color: #1c1c1c;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            transition: opacity 0.25s ease, background-color 0.25s ease;
+        }
+
+        .kartu-notif.belum-dibaca {
+            border-left: 5px solid #FFF23D;
+            animation: notifMasukBaru 0.45s cubic-bezier(0.22, 1, 0.36, 1), pulseBorderBaru 1.8s ease-in-out 2;
+        }
+
+        .kartu-notif.sudah-dibaca {
+            background: #eef1f6;
+            opacity: 0.85;
+            border-left: 5px solid #94a3b8;
+        }
+
+        .baris-atas-notif {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .ikon-kategori {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .ikon-pembayaran {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .ikon-topup {
+            background: #fef9c3;
+            color: #a16207;
+        }
+
+        .ikon-tambah-harga {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .judul-item-notif {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1c1c1c;
+            line-height: 1.3;
+        }
+
+        .waktu-item-notif {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .badge-baru {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .isi-pesan-notif {
+            font-size: 12px;
+            color: #334155;
+            line-height: 1.45;
+            margin-top: 8px;
+        }
+
+        .box-rincian-tambahan {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            font-size: 11.5px;
+        }
+
+        .judul-rincian {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .baris-rincian {
+            display: flex;
+            justify-content: space-between;
+            color: #334155;
+            padding: 2px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .baris-rincian:last-child {
+            border-bottom: none;
+        }
+
+        .footer-kartu-notif {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-telah-dibaca {
+            background: #FFF23D;
+            color: #1c1c1c;
+            border: none;
+            border-radius: 7px;
+            padding: 5px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-telah-dibaca.selesai-baca {
+            background: #cbd5e1;
+            color: #475569;
+            cursor: default;
+        }
+
+        .navbar {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            max-width: 420px;
+            height: 44px;
+            padding-top: 12px;
+            text-align: center;
+            border-radius: 5vh;
+            z-index: 999;
+        }
+
+        .glass-effect {
+            background: hsl(56, 100%, 62%, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-yellow">
+        <div class="header-kiri">
+            <a href="../TUKAKU_Beranda/index.html" class="icon-back-notif" aria-label="Kembali">
+                <i class="fa fa-chevron-left"></i>
+            </a>
+            <h1 class="judul-halaman-notif">NOTIFIKASI</h1>
+        </div>
+        <button type="button" class="btn-baca-semua" id="btn_baca_semua">
+            Tandai Semua Dibaca
+        </button>
+    </div>
+
+    <div class="toolbar-notif">
+        <span id="ringkasan_belum_dibaca" style="color:#ffffff; font-size:12px; font-weight:600;">
+            0 notifikasi belum dibaca
+        </span>
+        <button type="button" class="btn-izin-hp" id="btn_aktifkan_notif_hp">
+            <i class="fa fa-mobile"></i> Aktifkan Notif HP
+        </button>
+    </div>
+
+    <div class="wadah-daftar-notif" id="daftar_notifikasi_container"></div>
+
+    <div class="navbar glass-effect">
+        <div uk-grid>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Notifikasi/index.html" aria-label="Notifikasi">
+                    <i class="fa fa-bell" aria-hidden="true" style="color:#000000; font-size: 20px;"></i>
+                </a>
+            </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_CHAT/index.html" aria-label="Chat">
+                    <i class="fa fa-commenting" aria-hidden="true" style="color:#CFCFCF; font-size: 20px;"></i>
+                </a>
+            </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Beranda/index.html" aria-label="Beranda">
+                    <i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i>
+                </a>
+            </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_keranjang/index.html" aria-label="Riwayat">
+                    <i class="fa fa-shopping-cart" style="font-size: 24px; color: #CFCFCF;"></i>
+                </a>
+            </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Profile/index.html" aria-label="Profil">
+                    <i class="fa fa-user" style="font-size: 24px; color: #CFCFCF;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function kelolaHalamanNotifikasiMandiri() {
+            const KEY_NOTIF = "tukaku_notifikasi";
+            const KEY_SALDO = "tukaku_saldo_tukapay";
+            const KEY_SALDO_TERCATAT = "tukaku_notif_last_saldo";
+            const KEY_JEJAK_SYNC = "tukaku_notif_synced_keys";
+            const KEY_SCAN_HASH = "tukaku_notif_last_scan_hash";
+            const CHANNEL_NAME = "tukaku_notif_channel";
+
+            let signatureTerakhir = "";
+            let broadcastChannel = null;
+
+            try {
+                if ("BroadcastChannel" in window) {
+                    broadcastChannel = new BroadcastChannel(CHANNEL_NAME);
+                }
+            } catch (_) {}
+
+            function escapeHTML(teks) {
+                return String(teks ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function parseAngkaAman(val) {
+                if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+                if (val === null || val === undefined) return 0;
+                const dibersihkan = String(val).replace(/[^\d.-]/g, "");
+                const num = Number(dibersihkan);
+                return Number.isFinite(num) ? num : 0;
+            }
+
+            function formatRupiah(angka) {
+                return "Rp " + parseAngkaAman(angka).toLocaleString("id-ID");
+            }
+
+            function waktuSekarang() {
+                const now = new Date();
+                return (
+                    now.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) +
+                    " • " +
+                    now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+                );
+            }
+
+            function ambilNotif() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(KEY_NOTIF) || "[]");
+                    if (!Array.isArray(parsed)) return [];
+                    return parsed.filter((item) => item && !String(item.id || "").startsWith("NTF-SAMPLE-"));
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function simpanNotif(daftar, siarkan = true) {
+                try {
+                    localStorage.setItem(KEY_NOTIF, JSON.stringify(daftar));
+                } catch (_) {}
+                signatureTerakhir = "";
+                perbaruiBadgeLonceng();
+
+                if (siarkan && broadcastChannel) {
+                    try {
+                        broadcastChannel.postMessage({ type: "notif-updated" });
+                    } catch (_) {}
+                }
+            }
+
+            function ambilJejakSync() {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(KEY_JEJAK_SYNC) || "[]");
+                    return Array.isArray(arr) ? arr : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function simpanJejakSync(arr) {
+                try {
+                    localStorage.setItem(KEY_JEJAK_SYNC, JSON.stringify(arr.slice(-300)));
+                } catch (_) {}
+            }
+
+            function tampilkanNotifikasiHP(judul, isiPesan) {
+                if (!("Notification" in window)) return;
+                if (Notification.permission === "granted") {
+                    try {
+                        new Notification(judul, {
+                            body: isiPesan,
+                            vibrate: [180, 90, 180]
+                        });
+                    } catch (_) {}
+                }
+            }
+
+            function tampilkanBannerAnimasi(judul, isiPesan) {
+                if (!document.body) return;
+                const lama = document.querySelector(".tukaku-toast-notif");
+                if (lama) lama.remove();
+
+                const toast = document.createElement("div");
+                toast.className = "tukaku-toast-notif";
+                toast.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span style="font-size:12px; font-weight:700; color:#FFF23D;">
+                            <i class="fa fa-bell" aria-hidden="true"></i> ${escapeHTML(judul)}
+                        </span>
+                        <span style="font-size:10px; color:#cbd5e1;">Baru saja</span>
+                    </div>
+                    <div style="font-size:11.5px; line-height:1.4; color:#f1f5f9;">${escapeHTML(isiPesan)}</div>
+                `;
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    if (toast && toast.parentNode) toast.remove();
+                }, 4500);
+            }
+
+            function perbaruiBadgeLonceng() {
+                const belumDibaca = ambilNotif().filter((n) => !n.dibaca).length;
+                document.querySelectorAll(".navbar .fa-bell").forEach((ikon) => {
+                    let link = ikon.closest("a");
+                    if (!link) {
+                        link = document.createElement("a");
+                        link.href = "../TUKAKU_Notifikasi/index.html";
+                        link.setAttribute("aria-label", "Notifikasi");
+                        link.style.cssText =
+                            "display:inline-flex; align-items:center; justify-content:center; color:#CFCFCF; text-decoration:none; position:relative; z-index:30; cursor:pointer;";
+                        if (ikon.parentNode) {
+                            ikon.parentNode.insertBefore(link, ikon);
+                            link.appendChild(ikon);
+                        }
+                    } else {
+                        link.style.position = "relative";
+                        link.style.display = "inline-flex";
+                        link.style.zIndex = "30";
+                        link.style.cursor = "pointer";
+                    }
+
+                    let badge = link.querySelector(".tukaku-bell-badge");
+                    if (belumDibaca > 0) {
+                        ikon.classList.add("tukaku-bell-active");
+                        if (!badge) {
+                            badge = document.createElement("span");
+                            badge.className = "tukaku-bell-badge";
+                            link.appendChild(badge);
+                        }
+                        badge.textContent = belumDibaca > 99 ? "99+" : String(belumDibaca);
+                    } else {
+                        ikon.classList.remove("tukaku-bell-active");
+                        if (badge) badge.remove();
+                    }
+                });
+            }
+
+            function buatItemNotif({
+                tipe,
+                judul,
+                pesan,
+                nominal = 0,
+                namaTukang = "",
+                kodePesanan = "",
+                rincianTambahan = [],
+                syncKey = "",
+                senyap = false
+            }) {
+                const jejak = ambilJejakSync();
+                if (syncKey && jejak.includes(syncKey)) return null;
+
+                const daftar = ambilNotif();
+                const itemBaru = {
+                    id: "NTF-" + Date.now() + "-" + Math.floor(Math.random() * 10000),
+                    tipe: tipe || "info",
+                    judul: judul || "Notifikasi TUKAKU",
+                    pesan: pesan || "",
+                    nominal: parseAngkaAman(nominal),
+                    namaTukang,
+                    kodePesanan,
+                    rincianTambahan: Array.isArray(rincianTambahan) ? rincianTambahan : [],
+                    waktu: waktuSekarang(),
+                    dibaca: false,
+                    baru: true
+                };
+
+                daftar.unshift(itemBaru);
+                simpanNotif(daftar, true);
+
+                if (syncKey) {
+                    jejak.push(syncKey);
+                    simpanJejakSync(jejak);
+                }
+
+                if (!senyap) {
+                    let teksRingkasHP = itemBaru.pesan;
+                    if (itemBaru.tipe === "tambah-harga" && itemBaru.rincianTambahan.length > 0) {
+                        const detailStr = itemBaru.rincianTambahan
+                            .map((r) => `${r.nama} (${formatRupiah(r.harga)})`)
+                            .join(", ");
+                        teksRingkasHP += ` • Tambahan: ${detailStr}`;
+                    }
+                    tampilkanNotifikasiHP(itemBaru.judul, teksRingkasHP);
+                    tampilkanBannerAnimasi(itemBaru.judul, teksRingkasHP);
+                }
+
+                return itemBaru;
+            }
+
+            function prosesObjekTransaksi(obj, idxFallback) {
+                if (!obj || typeof obj !== "object") return;
+
+                const kode = String(obj.id || obj.kode || obj.kodePesanan || obj.orderId || `PSN-${idxFallback + 1}`);
+                const tukang = String(obj.namaTukang || obj.tukang || obj.mitra || "Tukang").trim();
+                const status = String(obj.status || obj.statusPerjalanan || obj.statusPembayaran || "").toLowerCase().trim();
+                const nominal = parseAngkaAman(obj.totalHarga || obj.total || obj.harga || obj.nominal || obj.jumlah || 0);
+
+                const isTopUp =
+                    String(obj.tipe || obj.jenis || "").toLowerCase().includes("topup") ||
+                    String(obj.judul || "").toLowerCase().includes("top up");
+
+                if (isTopUp && nominal > 0) {
+                    const metode = String(obj.metode || obj.channel || "TukaPay").trim();
+                    const keyTopup = String(obj.id || obj.timestamp || obj.waktu || `${kode}_${nominal}`);
+                    buatItemNotif({
+                        tipe: "topup",
+                        judul: "Top Up TukaPay Berhasil",
+                        pesan: `Saldo TukaPay berhasil bertambah sebesar ${formatRupiah(nominal)} melalui ${metode}.`,
+                        nominal,
+                        syncKey: `TOPUP_OBJ_${keyTopup}`
+                    });
+                }
+
+                const isBayar =
+                    !isTopUp &&
+                    (obj.sudahBayar === true ||
+                        obj.dibayar === true ||
+                        ["diperjalanan", "berjalan", "selesai", "lunas", "berhasil", "paid"].includes(status));
+
+                if (isBayar) {
+                    buatItemNotif({
+                        tipe: "pembayaran",
+                        judul: "Pembayaran Berhasil",
+                        pesan: `Pembayaran pesanan ${kode} untuk tukang ${tukang}${nominal > 0 ? ` sebesar ${formatRupiah(nominal)}` : ""} telah berhasil.`,
+                        nominal,
+                        namaTukang: tukang,
+                        kodePesanan: kode,
+                        syncKey: `BAYAR_${kode}_${nominal}`
+                    });
+                }
+
+                const sumberTambahan =
+                    obj.rincianTambahan ||
+                    obj.itemTambahan ||
+                    obj.tambahanBiaya ||
+                    obj.biayaTambahan ||
+                    obj.itemsTambahan ||
+                    [];
+
+                if (Array.isArray(sumberTambahan) && sumberTambahan.length > 0) {
+                    const rincianBersih = sumberTambahan
+                        .map((it) => {
+                            if (typeof it === "string") return { nama: it.trim(), harga: 0 };
+                            return {
+                                nama: String(it.nama || it.item || it.keterangan || it.judul || it.label || "Item tambahan").trim(),
+                                harga: parseAngkaAman(it.harga || it.biaya || it.nominal || it.jumlah || 0)
+                            };
+                        })
+                        .filter((it) => it.nama || it.harga > 0);
+
+                    if (rincianBersih.length > 0) {
+                        const totalTambahan = rincianBersih.reduce((sum, item) => sum + item.harga, 0);
+                        buatItemNotif({
+                            tipe: "tambah-harga",
+                            judul: "Penambahan Biaya oleh Tukang",
+                            pesan: `Tukang ${tukang} (${kode}) menambahkan biaya sebesar ${formatRupiah(totalTambahan)}.`,
+                            nominal: totalTambahan,
+                            namaTukang: tukang,
+                            kodePesanan: kode,
+                            rincianTambahan: rincianBersih,
+                            syncKey: `TAMBAH_${kode}_${JSON.stringify(rincianBersih)}`
+                        });
+                    }
+                }
+            }
+
+            function sinkronkanDariLocalStorage() {
+                const rawSaldo = localStorage.getItem(KEY_SALDO);
+                if (rawSaldo !== null && String(rawSaldo).trim() !== "") {
+                    const saldoSekarang = parseAngkaAman(rawSaldo);
+                    const rawSaldoTercatat = localStorage.getItem(KEY_SALDO_TERCATAT);
+                    if (rawSaldoTercatat !== null && String(rawSaldoTercatat).trim() !== "") {
+                        const saldoLalu = parseAngkaAman(rawSaldoTercatat);
+                        if (saldoSekarang > saldoLalu) {
+                            const selisih = saldoSekarang - saldoLalu;
+                            buatItemNotif({
+                                tipe: "topup",
+                                judul: "Top Up TukaPay Berhasil",
+                                pesan: `Saldo TukaPay bertambah sebesar ${formatRupiah(selisih)} (Saldo saat ini: ${formatRupiah(saldoSekarang)}).`,
+                                nominal: selisih,
+                                syncKey: `TOPUP_SALDO_${saldoLalu}_TO_${saldoSekarang}`
+                            });
+                        }
+                    }
+                    localStorage.setItem(KEY_SALDO_TERCATAT, String(saldoSekarang));
+                }
+
+                const skipKeys = new Set([KEY_NOTIF, KEY_JEJAK_SYNC, KEY_SALDO_TERCATAT, KEY_SCAN_HASH]);
+                const parts = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || skipKeys.has(k)) continue;
+                    const lower = k.toLowerCase();
+                    if (!lower.includes("tukaku") && !lower.includes("pesanan") && !lower.includes("topup") && !lower.includes("bayar")) {
+                        continue;
+                    }
+                    const val = localStorage.getItem(k) || "";
+                    parts.push(`${k}:${val}`);
+                    try {
+                        const parsed = JSON.parse(val);
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach((item, idx) => prosesObjekTransaksi(item, idx));
+                        } else if (parsed && typeof parsed === "object") {
+                            prosesObjekTransaksi(parsed, 0);
+                        }
+                    } catch (_) {}
+                }
+
+                const hashNow = parts.join("||");
+                if (hashNow !== (localStorage.getItem(KEY_SCAN_HASH) || "")) {
+                    localStorage.setItem(KEY_SCAN_HASH, hashNow);
+                }
+            }
+
+            window.tandaiTelahDibaca = function (idNotif) {
+                const daftar = ambilNotif();
+                const idx = daftar.findIndex((item) => item.id === idNotif);
+                if (idx === -1) return;
+                daftar[idx].dibaca = true;
+                daftar[idx].baru = false;
+                simpanNotif(daftar, true);
+                renderNotifikasi(false, true);
+            };
+
+            document.getElementById("btn_baca_semua")?.addEventListener("click", () => {
+                const daftar = ambilNotif().map((item) => ({
+                    ...item,
+                    dibaca: true,
+                    baru: false
+                }));
+                simpanNotif(daftar, true);
+                renderNotifikasi(false, true);
+            });
+
+            document.getElementById("btn_aktifkan_notif_hp")?.addEventListener("click", () => {
+                if (!("Notification" in window)) {
+                    alert("Browser perangkat ini tidak mendukung notifikasi sistem.");
+                    return;
+                }
+                Notification.requestPermission().then((status) => {
+                    if (status === "granted") {
+                        new Notification("Notifikasi TUKAKU Aktif", {
+                            body: "Notifikasi pembayaran, top up, dan tambahan biaya tukang akan muncul di HP Anda."
+                        });
+                    } else {
+                        alert("Izin notifikasi HP belum diaktifkan di pengaturan browser.");
+                    }
+                });
+            });
+
+            document.addEventListener(
+                "pointerdown",
+                () => {
+                    if ("Notification" in window && Notification.permission === "default") {
+                        Notification.requestPermission().catch(() => {});
+                    }
+                },
+                { once: true, passive: true }
+            );
+
+            function ikonKategoriHTML(tipe) {
+                if (tipe === "pembayaran") {
+                    return `<div class="ikon-kategori ikon-pembayaran"><i class="fa fa-check-circle"></i></div>`;
+                }
+                if (tipe === "topup") {
+                    return `<div class="ikon-kategori ikon-topup"><i class="fa fa-credit-card"></i></div>`;
+                }
+                return `<div class="ikon-kategori ikon-tambah-harga"><i class="fa fa-plus-circle"></i></div>`;
+            }
+
+            function renderNotifikasi(jalankanSinkron = true, paksaRender = false) {
+                if (jalankanSinkron) {
+                    sinkronkanDariLocalStorage();
+                }
+
+                perbaruiBadgeLonceng();
+
+                const wadah = document.getElementById("daftar_notifikasi_container");
+                const ringkasanEl = document.getElementById("ringkasan_belum_dibaca");
+                if (!wadah) return;
+
+                const daftar = ambilNotif();
+                const jumlahBelumDibaca = daftar.filter((n) => !n.dibaca).length;
+                if (ringkasanEl) {
+                    ringkasanEl.textContent = `${jumlahBelumDibaca} notifikasi belum dibaca`;
+                }
+
+                const sig = JSON.stringify(
+                    daftar.map((d) => [d.id, d.dibaca, d.judul, d.pesan, d.nominal, d.rincianTambahan])
+                );
+                if (!paksaRender && sig === signatureTerakhir) return;
+                signatureTerakhir = sig;
+
+                if (daftar.length === 0) {
+                    wadah.innerHTML = `
+                        <div style="text-align:center; color:#e2e8f0; padding:44px 14px; font-size:12.5px; line-height:1.5;">
+                            Belum ada notifikasi transaksi.<br>
+                            Notifikasi akan muncul otomatis saat pembayaran berhasil, top up berhasil, atau tukang menambahkan biaya.
+                        </div>
+                    `;
+                    return;
+                }
+
+                wadah.innerHTML = daftar.map((item) => {
+                    let rincianHTML = "";
+                    if (item.tipe === "tambah-harga" && Array.isArray(item.rincianTambahan) && item.rincianTambahan.length > 0) {
+                        const barisItem = item.rincianTambahan.map((r) => `
+                            <div class="baris-rincian">
+                                <span>• ${escapeHTML(r.nama)}</span>
+                                <b>${formatRupiah(r.harga)}</b>
+                            </div>
+                        `).join("");
+
+                        rincianHTML = `
+                            <div class="box-rincian-tambahan">
+                                <div class="judul-rincian">Data yang ditambahkan tukang:</div>
+                                ${barisItem}
+                            </div>
+                        `;
+                    }
+
+                    const statusClass = item.dibaca ? "sudah-dibaca" : "belum-dibaca";
+                    const badgeBaruHTML = !item.dibaca ? `<span class="badge-baru">BARU</span>` : "";
+                    const idAman = escapeHTML(item.id);
+                    const tombolBacaHTML = item.dibaca
+                        ? `<button type="button" class="btn-telah-dibaca selesai-baca" disabled><i class="fa fa-check"></i> Telah Dibaca</button>`
+                        : `<button type="button" class="btn-telah-dibaca" onclick="tandaiTelahDibaca('${idAman}')"><i class="fa fa-check"></i> Telah Dibaca</button>`;
+
+                    return `
+                        <div class="kartu-notif ${statusClass}">
+                            <div class="baris-atas-notif">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    ${ikonKategoriHTML(item.tipe)}
+                                    <div>
+                                        <div class="judul-item-notif">${escapeHTML(item.judul)}</div>
+                                        <div class="waktu-item-notif">${escapeHTML(item.waktu || "")}</div>
+                                    </div>
+                                </div>
+                                ${badgeBaruHTML}
+                            </div>
+                            <div class="isi-pesan-notif">${escapeHTML(item.pesan)}</div>
+                            ${rincianHTML}
+                            <div class="footer-kartu-notif">
+                                <span style="font-size:11px; font-weight:700; color:#1c1c1c;">
+                                    ${item.nominal > 0 ? formatRupiah(item.nominal) : ""}
+                                </span>
+                                ${tombolBacaHTML}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            window.TukakuNotif = {
+                sinkronkan: () => renderNotifikasi(true, true),
+                perbaruiBadge: perbaruiBadgeLonceng,
+                kirim: (payload) => {
+                    const dibuat = buatItemNotif(payload || {});
+                    renderNotifikasi(false, true);
+                    return dibuat;
+                }
+            };
+
+            if (broadcastChannel) {
+                broadcastChannel.onmessage = () => {
+                    renderNotifikasi(true, true);
+                };
+            }
+
+            window.addEventListener("storage", function (e) {
+                if (e.key !== KEY_JEJAK_SYNC && e.key !== KEY_SCAN_HASH) {
+                    renderNotifikasi(true, true);
+                }
+            });
+
+            setInterval(() => renderNotifikasi(true, false), 1200);
+            renderNotifikasi(true, true);
+        })();
+    </script>
+
+    <script src="../TUKAKU_Notifikasi/tukaku-notif.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

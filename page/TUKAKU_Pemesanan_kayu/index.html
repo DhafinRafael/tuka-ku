@@ -4,90 +4,127 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Membuat Pemesanan</title>
+    <title id="tukakuPemesanan">Membuat Pemesanan Kayu</title>
 
-     <link rel="shortcut icon" href="image/favicon.svg">
-
-	<link rel="stylesheet" href="css/style.css">
-    
+    <link rel="shortcut icon" href="image/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
+        /* // [TAMBAHAN] Rapikan lebar & jarak elemen di tampilan HP agar tidak mepet */
+        .area-textarea,
+        #alamat_input,
+        #detail_layanan_input,
+        .uk-input,
+        #datepicker_tukaku,
+        #rating_tukang_select,
+        .area-ringkasan-harga {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        #detail_layanan_input,
+        #alamat_input {
+            height: 76px !important;
+            min-height: 76px !important;
+            padding: 8px 10px !important;
+            margin-top: 12px !important;
+            border-radius: 8px !important;
+            resize: none !important;
+        }
+
+        #rating_tukang_select {
+            padding: 8px 10px !important;
+            border-radius: 8px !important;
+            border: 1px solid #d0d0d0 !important;
+            background: #ffffff !important;
+            color: #1c1c1c !important;
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+        }
+
+        .area-ringkasan-harga {
+            margin-top: 14px !important;
+            margin-bottom: 95px !important;
+            padding: 12px 14px !important;
+            border-radius: 10px !important;
+            background: #ffffff !important;
+            color: #1c1c1c !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+        }
     </style>
-
-
 </head>
 <body>
     <main class="">
 
-		<div class="uk-grid-large">
+        <div class="uk-grid-large">
             <div class="bg-yellow ">
                 <div uk-grid>
                     <div class="uk-width-1-6 uk-text-center icon-back">
                         <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-chevron-left"></i></a>
                     </div>
                     <div class="uk-width-5-6 area-title-chat">
-                        <h1 class="area-chat"><b>TUKANG KAYU</b></h1>
-                        
+                        <h1 class="area-chat" id="title-pemesanan"><b>TUKANG KAYU</b></h1>
                     </div>
                 </div>
             </div>
         </div>
 
-
-         <div class="area-content" >
-             <div class="uk-container">
+        <div class="area-content">
+            <div class="uk-container">
                 <div class="area-perbaikan-tukang">
                     <div class="title-perbaikan-tukang">
                         <h4 class="area-color-title"><b>Butuh perbaikan apa?</b></h4>
                     </div>
-                    
+
                     <div uk-grid>
                         <div class="uk-width-1-2 ">
                             <div id="ck-button">
                                 <label>
-                                   <input id="tukang_1" type="checkbox" value="1"><span>Mebel</span>
+                                    <input id="tukang_1" type="checkbox" class="chk-perbaikan" value="mebel"><span>Mebel</span>
                                 </label>
-                             </div>
+                            </div>
                         </div>
                         <div class="uk-width-1-2 ">
                             <div id="ck-button">
                                 <label>
-                                   <input id="tukang_2" type="checkbox" value="1"><span>Kusen</span>
+                                    <input id="tukang_2" type="checkbox" class="chk-perbaikan" value="kusen"><span>Kusen</span>
                                 </label>
-                             </div>
+                            </div>
                         </div>
                         <div class="uk-width-1-2 ">
                             <div id="ck-button">
                                 <label>
-                                   <input id="tukang_3" type="checkbox" value="1"><span>Elemen Interior</span>
+                                    <input id="tukang_3" type="checkbox" class="chk-perbaikan" value="elemen interior"><span>Elemen Interior</span>
                                 </label>
-                             </div>
+                            </div>
                         </div>
                         <div class="uk-width-1-2 ">
                             <div id="ck-button">
                                 <label>
-                                   <input id="tukang_4" type="checkbox" value="1"><span>Terkena Rayap</span>
+                                    <input id="tukang_4" type="checkbox" class="chk-perbaikan" value="terkena rayap"><span>Terkena Rayap</span>
                                 </label>
-                             </div>
+                            </div>
                         </div>
-                     
                     </div>
-                    
+
                     <div>
-                        <textarea class="area-textarea" name="" id=""  rows="10" 
-                        placeholder="Tulis detail layanan yang kamu butuhkan disini" 
-                        style="font-family:'Roboto', sans-serif; color: #504D4E; font-size: 12px;
-                        margin-top: 16px; border-radius: 5px;" cols="45"></textarea>
+                        <textarea class="area-textarea" name="" id="detail_layanan_input"
+                        placeholder="Tulis detail layanan yang kamu butuhkan disini"
+                        style="font-family:'Roboto', sans-serif; color: #504D4E; font-size: 12px;"></textarea>
                     </div>
 
                     <div class="area-garis1">
-                    <hr class="border-pemesanan"/>
+                        <hr class="border-pemesanan" />
                     </div>
-                    
                 </div>
 
                 <div class="area-alamat">
@@ -96,202 +133,176 @@
                             <h4 class="area-color-alamat"><b>Alamat</b></h4>
                         </div>
                         <div class="uk-width-1-6">
-                            <a href="../TUKAKU_MAP/map.html"><i class="fa fa-map-marker" style="color: #CECECE; font-size: 16pt;"></i></a> 
-                            
+                            <a href="../TUKAKU_MAP/map.html" id="link_buka_map"><i class="fa fa-map-marker" style="color: #CECECE; font-size: 16pt;"></i></a>
                         </div>
                     </div>
 
-                <div>
-                    <textarea class="area-textarea" name="" id=""  rows="10"  cols="45"
-                    placeholder="Masukkan Alamat" style="font-family: 'Roboto', sans-serif; color: #504D4E;
-                    font-size: 12px; border-radius: 5px;"></textarea>
+                    <div>
+                        <textarea id="alamat_input" class="area-textarea" placeholder="Masukkan Alamat"
+                        style="font-family:'Roboto', sans-serif; color: #504D4E; font-size: 12px;"></textarea>
+                    </div>
 
-                </div>
-
-                <div class="area-garis2">
-                    <hr class="border-pemesanan" >
-                </div>
-
+                    <div class="area-garis2">
+                        <hr class="border-pemesanan">
+                    </div>
                 </div>
 
                 <div class="area-masukkan-foto-masalah">
                     <h4 class="area-color-masukkan-foto"><b>Masukkan Foto Masalah</b></h4>
 
                     <div>
-                        <input type="file" />
+                        <input type="file" id="foto_masalah_input" />
                         <hr class="border-pemesanan">
                     </div>
                 </div>
 
                 <div class="area-jadwalkan">
-                    
-
                     <div uk-grid>
                         <h4 class="area-text-jadwal"><b>Jadwalkan</b></h4>
                         <div class="uk-width-1-1 area-pilih">
-                            <input class="uk-input datepicker-input" id="datepicker_tukaku" type="text" >
+                            <input class="uk-input datepicker-input" id="datepicker_tukaku" type="text" placeholder="Pilih tanggal (dd/mm/yy)">
                         </div>
                     </div>
 
                     <div>
                         <hr class="border-pemesanan">
                     </div>
-                
                 </div>
-                
+
                 <div class="area-sesi-pengerjaan">
                     <div uk-grid>
                         <div class="uk-width-5-6">
                             <h4 class="area-color-sesi-pengerjaan"><b>Sesi Pengerjaan</b></h4>
                         </div>
                         <div class="uk-width-1-6">
-                            <a href="#modal-sesi-pengerjaan" uk-toggle><i class="fa fa-chevron-right" style="color: #CECECE;"></i></a> 
+                            <a href="#modal-sesi-pengerjaan" uk-toggle><i class="fa fa-chevron-right" style="color: #CECECE;"></i></a>
                             <div id="modal-sesi-pengerjaan" class="uk-flex-top" uk-modal>
                                 <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
                                     <div class="header-modal-sesi">
                                         <h4 class="area-title-sesi"><b>Pilih jam Pengerjaan</b></h4>
                                     </div>
                                     <button class="uk-modal-close-default" type="button" uk-close></button>
-                                
+
                                     <small class="area-text-sesi">Pilih waktu sesuai dengan besarnya perbaikan yang akan dilakukan</small>
                                     <p class="tangal-jadwal"><b>16 Agustus 2021</b></p>
                                     <div class="uk-form-controls">
-                                        <label class=" area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="seharian"> Seharian (08:00 - 17:00)</label><br>
-                                        <label class=" area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="pagi"> Pagi (08:00 - 12:00)</label><br>
-                                        <label class=" area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="sore"> Sore (13:00 - 17:00)</label>
-
+                                        <label class="area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="seharian"> Seharian (08:00 - 17:00) - Rp 200.000</label><br>
+                                        <label class="area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="pagi"> Pagi (08:00 - 12:00) - Rp 100.000</label><br>
+                                        <label class="area-pilih-sesi"><input class="uk-radio" type="radio" name="radio1" value="sore"> Sore (13:00 - 17:00) - Rp 100.000</label>
                                     </div>
-                                    <button id="btn_pilih_sesi" class="uk-button uk-button-default button-pilih">
+                                    <button type="button" id="btn_pilih_sesi" class="uk-button uk-button-default button-pilih">
                                         Pilih
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
                 </div>
 
                 <div class="area-garis5">
-                    <hr class="border-pemesanan" >
+                    <hr class="border-pemesanan">
+                </div>
+
+                <div class="area-rating-pilih">
+                    <h4 class="area-color-tukangku" style="margin-bottom:6px;"><b>Rating Tukang</b></h4>
+                    <select id="rating_tukang_select" class="rating-select-box">
+                        <option value="">-- Pilih Rating Tukang --</option>
+                        <option value="1">★ 1 (+ Rp 10.000)</option>
+                        <option value="2">★★ 2 (+ Rp 10.000)</option>
+                        <option value="3">★★★ 3 (+ Rp 0)</option>
+                        <option value="4">★★★★ 4 (+ Rp 20.000)</option>
+                        <option value="5">★★★★★ 5 (+ Rp 20.000)</option>
+                    </select>
                 </div>
 
                 <div class="area-tukangku">
                     <div uk-grid>
                         <div class="uk-width-5-6">
                             <h4 class="area-color-tukangku"><b>Tukangku</b></h4>
+                            <small id="info_tukangku_terpilih" style="display:block; color:#dcdcdc; font-size:12px;">RAHARDI • Rating 5★</small>
                         </div>
                         <div class="uk-width-1-6">
-                            <a href="../TUKAKU_PILIH_TUKANG/index.html" uk-toggle><i class="fa fa-chevron-right" style="color: #CECECE;"></i></a> 
-                            
+                            <a href="../TUKAKU_PILIH_TUKANG/index.html" uk-toggle><i class="fa fa-chevron-right" style="color: #CECECE;"></i></a>
                         </div>
                     </div>
-                    
                 </div>
-                    
-                
-             </div>
+
+                <div class="area-ringkasan-harga">
+                    <div style="font-size:12px;">Tarif Sesi & Akumulasi Estimasi</div>
+                    <div id="ringkasan_harga_sesi" style="font-size:18px; font-weight:700; margin-top:4px; color:#1c1c1c;">Rp 0</div>
+                    <div id="ringkasan_status_form" style="font-size:12px; color:#444444; margin-top:4px;">Lengkapi perbaikan, alamat, tanggal, dan sesi pengerjaan.</div>
+                </div>
+
+            </div>
         </div>
+
         <!-- nav bar -->
         <div class="navbar">
-            <a href="../TUKAKU_Pembayaran/index.html" class="uk-button uk-button-secondary area-button-navbar ">
+            <a href="../TUKAKU_Pembayaran/index.html" id="btn_selanjutnya_pemesanan" class="uk-button uk-button-secondary area-button-navbar ">
                 <b>
                     Selanjutnya
                 </b>
             </a>
         </div>
 
-	</main>
+    </main>
 
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
+
     <script>
-        $("#datepicker_tukaku").datepicker();
-        var urlParams = new URLSearchParams(window.location.search);
-        console.log(urlParams.get('tukang')); // "edit"
-        switch (urlParams.get('tukang')) {
-            case "bangunan":
-                document.getElementById("title-pemesanan").innerHTML= "Tukang Bangunan"
-            break;
-            case "listrik":
-                document.getElementById("title-pemesanan").innerHTML= "Tukang Listrik"
-            break;
-            case "pipa":
-                document.getElementById("title-pemesanan").innerHTML= "Tukang Pipa"
-            break;
-            case "ac":
-                document.getElementById("title-pemesanan").innerHTML= "Tukang AC"
-            break;
-        }
+        const KEY_SESI = "tukaku_sesi_pesanan";
+        const KEY_RIWAYAT = "tukaku_riwayat_pesanan";
+        const KEY_LOKASI = "tukaku_lokasi_pesanan";
+        const KEY_TUKANG = "tukaku_tukang_terpilih";
+        const KEY_RETURN = "tukaku_return_pemesanan";
+        const KEY_PREV = "tukaku_halaman_sebelumnya";
 
-
-        (function isiDataLokasiPesanan() {
-            const rawLokasi = localStorage.getItem("tukaku_lokasi_pesanan");
-            if (!rawLokasi) return;
-
-        try {
-            const lokasi = JSON.parse(rawLokasi);
-            const fieldAlamat =
-                document.getElementById("alamat_input") ||
-                document.getElementById("input_alamat") ||
-                document.querySelector('textarea[placeholder*="Alamat"], input[placeholder*="Alamat"]');
-
-            if (fieldAlamat && lokasi.alamat) {
-                fieldAlamat.value = lokasi.alamat;
-                fieldAlamat.dispatchEvent(new Event("input", { bubbles: true }));
-                fieldAlamat.dispatchEvent(new Event("change", { bubbles: true }));
-            }
-
-            // Opsional: jika ada elemen dengan id="koordinat_pesanan", ikut tampilkan lat & lng
-            const elKoord = document.getElementById("koordinat_pesanan");
-            if (elKoord && lokasi.lat !== undefined && lokasi.lng !== undefined) {
-                elKoord.textContent = `Koordinat: ${lokasi.lat}, ${lokasi.lng}`;
-            }
-
-            // Opsional: arahkan ikon pin di samping label "Alamat" ke halaman map.html
-            const linkPin = document.querySelector('a[href*="map"] i.fa-map-marker, i.fa-map-marker');
-            if (linkPin) {
-                const parentA = linkPin.closest("a");
-                if (parentA && (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#")) {
-                    parentA.setAttribute("href", "../TUKAKU_MAP/map.html");
-                }
-            }
-        } catch (err) {
-            console.error("Gagal memuat lokasi pesanan dari localStorage:", err);
-        }
-        })();
-
-
-
-
-       const bulanIndo = [
+        const bulanIndo = [
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
             "Juli", "Agustus", "September", "Oktober", "November", "Desember"
         ];
+
+        function formatRupiah(angka) {
+            return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+        }
+
+        // Tarif sesi: seharian = 200.000, pagi/sore saja = 100.000
+        function hitungHargaSesi(sesiVal) {
+            const s = String(sesiVal || "").toLowerCase().trim();
+            if (s === "seharian") return 200000;
+            if (s === "pagi" || s === "sore" || s === "pagi_sore") return 100000;
+            return 0;
+        }
+
+        // Penyesuaian rating: < 3 => +10.000, > 3 => +20.000
+        function hitungBiayaRating(ratingVal) {
+            const r = Number(ratingVal || 0);
+            if (!r) return 0;
+            if (r < 3) return 10000;
+            if (r > 3) return 20000;
+            return 0;
+        }
 
         function formatTanggal(val) {
             if (!val) return "-";
             const t = val.trim();
 
-            // Format YYYY-MM-DD
             let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
             if (m) {
                 const idx = parseInt(m[2], 10) - 1;
                 return `${parseInt(m[3], 10)} ${bulanIndo[idx] || m[2]} ${m[1]}`;
             }
 
-            // Format MM/DD/YYYY (default jQuery UI Datepicker) atau DD/MM/YYYY
             m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
             if (m) {
                 const bulanAngka = parseInt(m[1], 10);
                 const tanggalAngka = parseInt(m[2], 10);
-                // Jika angka pertama <= 12 dan angka kedua > 12, berarti format MM/DD/YYYY
                 if (bulanAngka <= 12 && tanggalAngka > 12) {
                     return `${tanggalAngka} ${bulanIndo[bulanAngka - 1] || m[1]} ${m[3]}`;
                 }
-                // Default DD/MM/YYYY
                 return `${bulanAngka} ${bulanIndo[tanggalAngka - 1] || m[2]} ${m[3]}`;
             }
 
@@ -309,18 +320,27 @@
             target.innerHTML = `<b>${formatTanggal(inputJadwal.value)}</b>`;
         }
 
-        $("#datepicker_tukaku").datepicker({
-            dateFormat: "dd/mm/yy",
-            onSelect: function (dateText) {
-                $(this).val(dateText).trigger("change");
-                updateTanggalDiModal();
-            }
-        });
+        if (window.jQuery && $("#datepicker_tukaku").length) {
+            $("#datepicker_tukaku").datepicker({
+                dateFormat: "dd/mm/yy",
+                onSelect: function (dateText) {
+                    $(this).val(dateText).trigger("change");
+                    updateTanggalDiModal();
+                    validasiDanSimpanDraft(false);
+                }
+            });
+        }
 
         const inputJadwalEl = document.getElementById("datepicker_tukaku");
         if (inputJadwalEl) {
-            inputJadwalEl.addEventListener("change", updateTanggalDiModal);
-            inputJadwalEl.addEventListener("input", updateTanggalDiModal);
+            inputJadwalEl.addEventListener("change", () => {
+                updateTanggalDiModal();
+                validasiDanSimpanDraft(false);
+            });
+            inputJadwalEl.addEventListener("input", () => {
+                updateTanggalDiModal();
+                validasiDanSimpanDraft(false);
+            });
         }
 
         document.addEventListener("click", (e) => {
@@ -329,27 +349,22 @@
             }
         });
 
-        updateTanggalDiModal();
-
-        var urlParams = new URLSearchParams(window.location.search);
-        console.log(urlParams.get('tukang'));
-        switch (urlParams.get('tukang')) {
-            case "bangunan":
-                document.getElementById("title-pemesanan").innerHTML = "Tukang Bangunan";
-                break;
-            case "listrik":
-                document.getElementById("title-pemesanan").innerHTML = "Tukang Listrik";
-                break;
-            case "pipa":
-                document.getElementById("title-pemesanan").innerHTML = "Tukang Pipa";
-                break;
-            case "ac":
-                document.getElementById("title-pemesanan").innerHTML = "Tukang AC";
-                break;
+        const urlParams = new URLSearchParams(window.location.search);
+        const mapJudulTukang = {
+            bangunan: "Tukang Bangunan",
+            listrik: "Tukang Listrik",
+            pipa: "Tukang Pipa",
+            ac: "Tukang AC",
+            arsitektur: "ARSITEKTUR",
+            kayu: "TUKANG KAYU"
+        };
+        const titlePemesananEl = document.getElementById("title-pemesanan");
+        if (titlePemesananEl && urlParams.get("tukang") && mapJudulTukang[urlParams.get("tukang")]) {
+            titlePemesananEl.innerHTML = `<b>${mapJudulTukang[urlParams.get("tukang")]}</b>`;
         }
 
-        (function isiDataLokasiPesanan() {
-            const rawLokasi = localStorage.getItem("tukaku_lokasi_pesanan");
+        function isiDataLokasiPesanan() {
+            const rawLokasi = localStorage.getItem(KEY_LOKASI);
             if (!rawLokasi) return;
 
             try {
@@ -357,10 +372,12 @@
                 const fieldAlamat =
                     document.getElementById("alamat_input") ||
                     document.getElementById("input_alamat") ||
+                    document.querySelector(".area-alamat textarea") ||
                     document.querySelector('textarea[placeholder*="Alamat"], input[placeholder*="Alamat"]');
 
-                if (fieldAlamat && lokasi.alamat) {
+                if (fieldAlamat && lokasi && lokasi.alamat) {
                     fieldAlamat.value = lokasi.alamat;
+                    fieldAlamat.textContent = lokasi.alamat;
                     fieldAlamat.dispatchEvent(new Event("input", { bubbles: true }));
                     fieldAlamat.dispatchEvent(new Event("change", { bubbles: true }));
                 }
@@ -370,57 +387,188 @@
                     elKoord.textContent = `Koordinat: ${lokasi.lat}, ${lokasi.lng}`;
                 }
 
-                const linkPin = document.querySelector('a[href*="map"] i.fa-map-marker, i.fa-map-marker');
+                const linkPin = document.getElementById("link_buka_map") || document.querySelector('a[href*="map"] i.fa-map-marker, i.fa-map-marker');
                 if (linkPin) {
-                    const parentA = linkPin.closest("a");
-                    if (parentA && (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#")) {
-                        parentA.setAttribute("href", "../TUKAKU_MAP/map.html");
+                    const parentA = linkPin.closest("a") || linkPin;
+                    if (parentA && parentA.tagName === "A") {
+                        if (!parentA.getAttribute("href") || parentA.getAttribute("href") === "#") {
+                            parentA.setAttribute("href", "../TUKAKU_MAP/map.html");
+                        }
+                        parentA.addEventListener("click", () => {
+                            localStorage.setItem(KEY_RETURN, window.location.href);
+                        });
                     }
                 }
             } catch (err) {
                 console.error("Gagal memuat lokasi pesanan dari localStorage:", err);
             }
-        })();
+        }
+
+        function ambilTukangDariFiturTukangku() {
+            const ratingSelect = Number(document.getElementById("rating_tukang_select")?.value || 0);
+            try {
+                const raw = localStorage.getItem(KEY_TUKANG);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && (parsed.namaTukang || parsed.rating !== undefined)) {
+                        return {
+                            namaTukang: String(parsed.namaTukang || "RAHARDI").toUpperCase(),
+                            rating: ratingSelect > 0 ? ratingSelect : Number(parsed.rating ?? 5),
+                            foto: parsed.foto || "../TUKAKU_keranjang/images/gambar tukang bangunan.jpg"
+                        };
+                    }
+                }
+            } catch (_) {}
+
+            return {
+                namaTukang: "RAHARDI",
+                rating: ratingSelect > 0 ? ratingSelect : 5,
+                foto: "../TUKAKU_keranjang/images/gambar tukang bangunan.jpg"
+            };
+        }
+
+        let sesiTerpilih = "";
 
         document.getElementById("btn_pilih_sesi")?.addEventListener("click", () => {
-        const terpilih = document.querySelector('#modal-sesi-pengerjaan input[name="radio1"]:checked');
-
+            const terpilih = document.querySelector('#modal-sesi-pengerjaan input[name="radio1"]:checked');
             if (!terpilih) {
                 alert("Silakan pilih sesi Seharian, Pagi, atau Sore terlebih dahulu.");
                 return;
             }
 
-            const tarifSesi = {
-                Pagi: { label: "Pagi (08:00 - 12:00)", harga: 100000 },
-                Sore: { label: "Sore (13:00 - 17:00)", harga: 100000 },
-                Seharian: { label: "Seharian (08:00 - 17:00)", harga: 180000 }
-            };
-
-            const sesi = terpilih.value; // "Seharian", "Pagi", atau "Sore"
-            const info = tarifSesi[sesi] || { label: sesi, harga: 0 };
-            const tanggalInput = document.getElementById("datepicker_tukaku")?.value || "";
-
-            const dataSesi = {
-                sesi: sesi,
-                labelSesi: info.label,
-                hargaSesi: info.harga,
-                tanggal: tanggalInput
-            };
-
-            localStorage.setItem("tukaku_sesi_pesanan", JSON.stringify(dataSesi));
-
-            // Tampilkan teks sesi di samping label "Sesi Pengerjaan" jika ada elemennya
+            sesiTerpilih = terpilih.value;
             const labelSesiEl = document.querySelector(".area-color-sesi-pengerjaan");
             if (labelSesiEl) {
-                labelSesiEl.innerHTML = `<b>Sesi Pengerjaan: ${sesi}</b>`;
+                labelSesiEl.innerHTML = `<b>Sesi Pengerjaan: ${sesiTerpilih}</b>`;
             }
 
             if (window.UIkit) {
                 UIkit.modal("#modal-sesi-pengerjaan").hide();
             }
-});
-        
+            validasiDanSimpanDraft(false);
+        });
+
+        function validasiDanSimpanDraft(tampilkanAlert) {
+            const tkg = ambilTukangDariFiturTukangku();
+            const layananTerpilih = Array.from(document.querySelectorAll(".chk-perbaikan:checked")).map((c) => c.value);
+            const detailLayanan = (document.getElementById("detail_layanan_input")?.value || "").trim();
+            const fieldAlamat =
+                document.getElementById("alamat_input") ||
+                document.querySelector(".area-alamat textarea");
+            const alamat = (fieldAlamat?.value || "").trim();
+            const tanggal = (document.getElementById("datepicker_tukaku")?.value || "").trim();
+
+            const adaLayanan = layananTerpilih.length > 0 || detailLayanan.length > 0;
+            const hargaSesi = hitungHargaSesi(sesiTerpilih);
+            const biayaRating = hitungBiayaRating(tkg.rating);
+            const totalAkumulasi = hargaSesi + biayaRating;
+
+            const elHargaSesi = document.getElementById("ringkasan_harga_sesi");
+            const elStatus = document.getElementById("ringkasan_status_form");
+            const elInfoTukang = document.getElementById("info_tukangku_terpilih");
+
+            if (elInfoTukang) {
+                elInfoTukang.textContent = `${tkg.namaTukang} • Rating ${tkg.rating}★ (+${formatRupiah(biayaRating)})`;
+            }
+            if (elHargaSesi) {
+                elHargaSesi.textContent = totalAkumulasi > 0 ? formatRupiah(totalAkumulasi) : "Rp 0";
+            }
+
+            const existingSesi = (() => {
+                try {
+                    return JSON.parse(localStorage.getItem(KEY_SESI) || "{}") || {};
+                } catch (_) {
+                    return {};
+                }
+            })();
+
+            const kodePesanan = existingSesi.kode || existingSesi.id || ("#TKK" + String(Date.now()).slice(-5));
+            const payloadDraft = {
+                id: kodePesanan,
+                kode: kodePesanan,
+                kategori: urlParams.get("tukang") || "kayu",
+                namaTukang: tkg.namaTukang,
+                foto: tkg.foto,
+                rating: tkg.rating,
+                biayaRating: biayaRating,
+                layanan: layananTerpilih,
+                detailLayanan: detailLayanan,
+                alamat: alamat,
+                tanggal: tanggal,
+                sesi: sesiTerpilih,
+                hargaSesi: hargaSesi,
+                totalPembayaran: totalAkumulasi,
+                harga: totalAkumulasi,
+                status: "belum-bayar",
+                sudahBayar: false
+            };
+
+            localStorage.setItem(KEY_TUKANG, JSON.stringify({
+                namaTukang: tkg.namaTukang,
+                rating: tkg.rating,
+                foto: tkg.foto
+            }));
+            localStorage.setItem(KEY_SESI, JSON.stringify(payloadDraft));
+
+            let riwayat = [];
+            try {
+                const raw = localStorage.getItem(KEY_RIWAYAT);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) riwayat = parsed;
+            } catch (_) {}
+
+            const idx = riwayat.findIndex((item) => (item.id || item.kode) === kodePesanan);
+            if (idx !== -1) {
+                riwayat[idx] = { ...riwayat[idx], ...payloadDraft };
+            } else {
+                riwayat.unshift(payloadDraft);
+            }
+            localStorage.setItem(KEY_RIWAYAT, JSON.stringify(riwayat));
+
+            const lengkap = Boolean(adaLayanan && alamat && tanggal && sesiTerpilih && hargaSesi > 0);
+            if (!lengkap) {
+                if (elStatus) {
+                    elStatus.textContent = `Sesi: ${formatRupiah(hargaSesi)} + Rating: ${formatRupiah(biayaRating)} • Lengkapi perbaikan, alamat, tanggal, dan sesi.`;
+                }
+                if (tampilkanAlert) {
+                    if (!adaLayanan) alert("Pilih minimal satu perbaikan atau isi detail layanan.");
+                    else if (!alamat) alert("Silakan isi alamat pemesanan terlebih dahulu.");
+                    else if (!tanggal) alert("Silakan pilih tanggal jadwal terlebih dahulu.");
+                    else if (!sesiTerpilih) alert("Silakan pilih sesi pengerjaan terlebih dahulu.");
+                }
+                return { lengkap: false, payloadDraft };
+            }
+
+            if (elStatus) {
+                elStatus.textContent = `Sesi (${formatRupiah(hargaSesi)}) + Rating ${tkg.rating}★ (${formatRupiah(biayaRating)}) = ${formatRupiah(totalAkumulasi)} siap dikirim ke Pembayaran.`;
+            }
+
+            return { lengkap: true, payloadDraft };
+        }
+
+        document.getElementById("btn_selanjutnya_pemesanan")?.addEventListener("click", function (e) {
+            const cek = validasiDanSimpanDraft(true);
+            if (!cek.lengkap) {
+                e.preventDefault();
+                return;
+            }
+            localStorage.setItem(KEY_PREV, window.location.href);
+        });
+
+        document.addEventListener("change", () => validasiDanSimpanDraft(false));
+        document.getElementById("detail_layanan_input")?.addEventListener("input", () => validasiDanSimpanDraft(false));
+        document.getElementById("alamat_input")?.addEventListener("input", () => validasiDanSimpanDraft(false));
+        document.getElementById("rating_tukang_select")?.addEventListener("change", () => validasiDanSimpanDraft(false));
+
+        document.addEventListener("DOMContentLoaded", () => {
+            isiDataLokasiPesanan();
+            updateTanggalDiModal();
+            validasiDanSimpanDraft(false);
+        });
+
+        isiDataLokasiPesanan();
+        updateTanggalDiModal();
+        validasiDanSimpanDraft(false);
     </script>
 </body>
 </html>
-

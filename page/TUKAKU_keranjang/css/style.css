@@ -15,6 +15,7 @@ html, body {
     padding: 15px 30px;
 }
 
+
 .uk-width-5-6{
     padding-right: 60px;
 }
@@ -58,6 +59,7 @@ html, body {
 
 .area-user{
     color: white;
+    margin: 0;
 }
 .area-img-user{
     text-align: center;
@@ -136,6 +138,76 @@ html, body {
 
 
 @media (max-width: 768px) {
+
+html, body {
+    height: 100%;
+    background-color: #6A7487;
+    overflow: hidden;
+}
+
+.area-pilih-tukang{
+    justify-content: center;
+    text-align: center;
+}
+
+.riwayat-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.riwayat-tab {
+  flex: 1 1 0;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(28, 28, 28, 0.72);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.riwayat-tab.is-active {
+  color: #1c1c1c;
+  border-bottom-color: #1c1c1c;
+}
+
+.area-user {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.status-riwayat {
+  display: inline-block;
+  color: #d6dce6;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.area-aksi-riwayat {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-right: -60px;
+  margin-top: 35px;
+}
+
+.area-aksi-riwayat a {
+  color: #1c1c1c;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+
+
+
+
  .navbar {
   transform: translateX(6%);
   transition: transform 0.3s ease-in-out;
