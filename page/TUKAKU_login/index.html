@@ -1,112 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en">   
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>halaman login</title>
+    <title>PROFILE</title>
+
     <link rel="shortcut icon" href="images/favicon.svg">
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
-
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
-<body> 
+<body>
 
-        <div class="bg-yellow ">
-            <div uk-grid>
-                <div class="uk-width-1-6 uk-text-center icon-back">
-                    <i onclick="history.back()" class="fa fa-chevron-left"></i>
-                </div>
-                <div class="uk-width-5-6 ">
-                    <h1 class="area-login"><b>LOGIN</b></h1>
-                    
-                </div>
-            </div>
-        </div>
-
-    
-    <div class="area-checkbox">
-        <div class="area-emailku uk-margin-center">
-            <label class="area-email">Emailku:</label>
-        <input type="text" class="uk-input" id="email_input" placeholder="Emailku" style="border-radius: 5px;">
+    <div class="bg-yellow">
+        <div class="uk-width-5-6 area-title-chat">
+            <h1 class="area-judul-profile"><b>PROFILE</b></h1>
         </div>
     </div>
 
-    <div class="area-checkbox">
-        <div class="area-emailku uk-margin-center">
-            <label class="area-email">Password:</label>
-        <input type="password" class="uk-input" id="password_input" placeholder="Passwordku" style="border-radius: 5px;">
-        </div>
-    </div>
-
-    <div class="area-button uk-text-center">
-        <button class="area-button-lanjut uk-button" onclick="login()" id="login_button">Lanjut</button>
-    </div>
-
-    <div class="area-icon">
+    <div class="uk-container">
         <div uk-grid>
-            <div class="uk-width-1-3">
-                <i class="fa fa-facebook" aria-hidden="true"></i>
-            </div>
+            <div class="uk-width-1-1">
+                <div uk-grid>
+                    <div class="uk-width-1-3">
+                        <div class="area-img-user" style="position: relative; cursor: pointer;" title="Klik untuk ganti foto profil">
+                            <img id="foto_profil_img" src="images/gambar profile.jpg" alt="Foto Profil User">
+                            <input type="file" id="input_foto_profil" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
 
-            <div class="uk-width-1-3">
-                <i class="fa fa-google"></i>
-            </div>
+                    <div class="uk-width-2-3 area-container-user">
+                        <div class="area-user">
+                            <div class="area-pensil">
+                                <a href="#ganti-foto" id="btn_ganti_foto" style="padding-left: 207px; color: white;" title="Edit Foto Profil">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                            </div>
+                            <div class="area-nama-user">
+                                <p><b id="profil_nama">Memuat...</b></p>
+                            </div>
+                            <div class="area-nomor-telepon">
+                                <p id="profil_hp">-</p>
+                            </div>
+                            <div class="area-email">
+                                <p id="profil_email">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="uk-width-1-3">
-                <i class="fa fa-instagram"></i>
+                <hr class="area-border-chat" />
+
+                <div class="uk-width-5-6 area-icon-back-1">
+                    <a href="#back1" style="padding-left: 300px;"><i class="fa fa-chevron-right area-icon-back"></i></a>
+                    <a href="#back1" style="padding-left: 300px;"><i class="fa fa-chevron-right area-icon-back"></i></a>
+                    <a href="#back1" style="padding-left: 300px;"><i class="fa fa-chevron-right area-icon-back"></i></a>
+                    <div class="area-title-riwayat">
+                        <p>Riwayat Pesananku</p>
+                    </div>
+                    <div class="area-title-ajak-teman">
+                        <p>Ajak Teman Pakai Tukaku</p>
+                    </div>
+                    <div class="area-title-bantuan">
+                        <p>Bantuan</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
+    <div class="area-keluar-akun">
+        <button id="btn_keluar" style="background-color: #000000; color: white; border: none; padding: 10px 20px; cursor: pointer;">Keluar dari Akun</button>
+    </div>
 
+    <div class="navbar glass-effect">
+        <div uk-grid>
+            <div class="uk-width-1-5">
+                <i class="fa fa-bell" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i>
+            </div>
 
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_CHAT/index.html"><i class="fa fa-commenting" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i></a>
+            </div>
 
-    <!-- UIkit JS -->
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i></a>
+            </div>
+  
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_keranjang/index.html"><i class="fa fa-shopping-cart" style="font-size: 24px; color: #CFCFCF;"></i></a>
+            </div>
+          
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Profile/index.html"><i class="fa fa-user" style="font-size: 24px; color: #000000;"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import {
+            initializeFirestore,
+            persistentLocalCache,
+            persistentMultipleTabManager,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCSpDIw7qJF7RdqKJK7e_0cqpj-AiPAQlA",
+            authDomain: "tukaku.firebaseapp.com",
+            projectId: "tukaku",
+            storageBucket: "tukaku.firebasestorage.app",
+            messagingSenderId: "576057668854",
+            appId: "1:576057668854:web:a693f8e2cd0c1d4d1628d7",
+            measurementId: "G-7B84HVHJFK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = initializeFirestore(app, {
+            localCache: persistentLocalCache({
+                tabManager: persistentMultipleTabManager()
+            })
+        });
+
+        const CACHE_KEY = "tukaku_profil_cache";
+        const PENDING_PHOTO_KEY = "tukaku_pending_photo_sync";
+        const FOTO_DEFAULT = "images/gambar profile.jpg";
+
+        const elNama = document.getElementById("profil_nama");
+        const elHp = document.getElementById("profil_hp");
+        const elEmail = document.getElementById("profil_email");
+        const elFoto = document.getElementById("foto_profil_img");
+        const inputFoto = document.getElementById("input_foto_profil");
+        const btnGantiFoto = document.getElementById("btn_ganti_foto");
+        const btnKeluar = document.getElementById("btn_keluar");
+
+        let currentUser = null;
+        let profilAktif = {
+            uid: "",
+            nama: "Pengguna TUKAKU",
+            noHp: "-",
+            email: "-",
+            photoURL: ""
+        };
+
+        function keyAkun(uid) {
+            return uid ? `tukaku_profil_${uid}` : CACHE_KEY;
+        }
+
+        function bacaJSON(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function simpanJSON(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (err) {
+                console.warn("Gagal menyimpan ke localStorage:", err);
+            }
+        }
+
+        function bacaCacheProfil(uid = "") {
+            if (uid) {
+                const spesifik = bacaJSON(keyAkun(uid));
+                if (spesifik) return spesifik;
+            }
+            return bacaJSON(CACHE_KEY);
+        }
+
+        function simpanCacheProfil(data) {
+            simpanJSON(CACHE_KEY, data);
+            if (data && data.uid) {
+                simpanJSON(keyAkun(data.uid), data);
+            }
+        }
+
+        function simpanPendingPhoto(uid, photoURL) {
+            simpanJSON(PENDING_PHOTO_KEY, { uid, photoURL });
+        }
+
+        function bacaPendingPhoto() {
+            return bacaJSON(PENDING_PHOTO_KEY);
+        }
+
+        function hapusPendingPhoto() {
+            try {
+                localStorage.removeItem(PENDING_PHOTO_KEY);
+            } catch (_) {}
+        }
+
+        function tampilkanProfilKeUI(data) {
+            profilAktif = {
+                uid: data.uid || profilAktif.uid || "",
+                nama: data.nama || "Pengguna TUKAKU",
+                noHp: data.noHp || "-",
+                email: data.email || "-",
+                photoURL: data.photoURL || ""
+            };
+            elNama.textContent = profilAktif.nama;
+            elHp.textContent = profilAktif.noHp;
+            elEmail.textContent = profilAktif.email;
+            elFoto.src = profilAktif.photoURL || FOTO_DEFAULT;
+        }
+
+        const cacheAwal = bacaCacheProfil();
+        if (cacheAwal) {
+            tampilkanProfilKeUI(cacheAwal);
+        }
+
+        function bacaFileKeDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function muatGambar(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = src;
+            });
+        }
+
+        async function kompresGambarUntukFirestore(file, maxBytes = 650000) {
+            const rawDataUrl = await bacaFileKeDataURL(file);
+            const img = await muatGambar(rawDataUrl);
+
+            const kandidatUkuran = [360, 280, 220, 180];
+            const kandidatKualitas = [0.75, 0.6, 0.45, 0.35];
+
+            for (const maxDim of kandidatUkuran) {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    }
+                } else {
+                    if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, width);
+                canvas.height = Math.max(1, height);
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                for (const q of kandidatKualitas) {
+                    const dataUrl = canvas.toDataURL("image/jpeg", q);
+                    const perkiraanByte = Math.ceil((dataUrl.length * 3) / 4);
+                    if (perkiraanByte <= maxBytes) {
+                        return dataUrl;
+                    }
+                }
+            }
+
+            throw new Error("Ukuran gambar terlalu besar untuk disimpan ke profil.");
+        }
+
+        async function sinkronkanPendingPhotoJikaAda(user) {
+            const pending = bacaPendingPhoto();
+            if (!user || !pending || pending.uid !== user.uid || !pending.photoURL) return;
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                await setDoc(userRef, { photoURL: pending.photoURL }, { merge: true });
+                hapusPendingPhoto();
+            } catch (_) {
+                // Akan dicoba lagi saat kembali online
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                currentUser = null;
+                const cacheLokal = bacaCacheProfil();
+                if (cacheLokal && cacheLokal.photoURL) {
+                    tampilkanProfilKeUI(cacheLokal);
+                } else if (!cacheLokal) {
+                    elNama.textContent = "Belum Masuk";
+                    elHp.textContent = "-";
+                    elEmail.textContent = "-";
+                    elFoto.src = FOTO_DEFAULT;
+                }
+                return;
+            }
+
+            currentUser = user;
+            const cacheAkun = bacaCacheProfil(user.uid);
+            const pending = bacaPendingPhoto();
+            const fotoAwal =
+                (pending && pending.uid === user.uid && pending.photoURL) ||
+                (cacheAkun && cacheAkun.photoURL) ||
+                profilAktif.photoURL ||
+                "";
+
+            tampilkanProfilKeUI({
+                uid: user.uid,
+                nama: cacheAkun?.nama || user.displayName || profilAktif.nama || "Pengguna TUKAKU",
+                noHp: cacheAkun?.noHp || profilAktif.noHp || "-",
+                email: cacheAkun?.email || user.email || profilAktif.email || "-",
+                photoURL: fotoAwal
+            });
+
+            await sinkronkanPendingPhotoJikaAda(user);
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const snap = await getDoc(userRef);
+
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const pendingTerbaru = bacaPendingPhoto();
+                    const fotoPrioritas =
+                        (pendingTerbaru && pendingTerbaru.uid === user.uid && pendingTerbaru.photoURL)
+                            ? pendingTerbaru.photoURL
+                            : (data.photoURL || fotoAwal || "");
+
+                    const profilData = {
+                        uid: user.uid,
+                        nama: data.nama || user.displayName || "Pengguna TUKAKU",
+                        noHp: data.noHp || "-",
+                        email: data.email || user.email || "-",
+                        photoURL: fotoPrioritas
+                    };
+                    tampilkanProfilKeUI(profilData);
+                    simpanCacheProfil(profilData);
+                } else {
+                    const defaultData = {
+                        uid: user.uid,
+                        nama: user.displayName || "Pengguna TUKAKU",
+                        noHp: "-",
+                        email: user.email || "-",
+                        photoURL: fotoAwal || ""
+                    };
+                    tampilkanProfilKeUI(defaultData);
+                    simpanCacheProfil(defaultData);
+                    await setDoc(userRef, defaultData, { merge: true });
+                }
+            } catch (error) {
+                console.warn("Firestore sedang offline/tidak terjangkau, memakai data lokal:", error?.code || error);
+            }
+        });
+
+        window.addEventListener("online", () => {
+            if (currentUser) {
+                sinkronkanPendingPhotoJikaAda(currentUser);
+            }
+        });
+
+        function bukaPemilihFoto(event) {
+            if (event) event.preventDefault();
+            inputFoto.click();
+        }
+
+        elFoto.addEventListener("click", bukaPemilihFoto);
+        btnGantiFoto.addEventListener("click", bukaPemilihFoto);
+
+        inputFoto.addEventListener("change", async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const photoBase64 = await kompresGambarUntukFirestore(file);
+                const updatedProfil = {
+                    ...profilAktif,
+                    uid: currentUser?.uid || profilAktif.uid || "",
+                    nama: profilAktif.nama || currentUser?.displayName || "Pengguna TUKAKU",
+                    email: profilAktif.email || currentUser?.email || "-",
+                    photoURL: photoBase64
+                };
+
+                tampilkanProfilKeUI(updatedProfil);
+                simpanCacheProfil(updatedProfil);
+
+                if (currentUser) {
+                    simpanPendingPhoto(currentUser.uid, photoBase64);
+                    try {
+                        const userRef = doc(db, "users", currentUser.uid);
+                        await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
+                        hapusPendingPhoto();
+                        alert("Foto profil berhasil diperbarui dan tersimpan!");
+                    } catch (firestoreErr) {
+                        console.warn("Tersimpan lokal, akan disinkronkan ke Firestore saat online:", firestoreErr?.code || firestoreErr);
+                        alert("Foto profil diperbarui secara lokal (klien sedang offline, akan tersinkron ke akun saat online).");
+                    }
+                } else {
+                    alert("Foto profil diperbarui secara lokal.");
+                }
+            } catch (error) {
+                console.error("Gagal memperbarui foto profil:", error?.code || error, error?.message || "");
+                alert(error?.message || "Gagal memproses foto profil. Coba pilih foto lain.");
+            } finally {
+                inputFoto.value = "";
+            }
+        });
+
+        btnKeluar.addEventListener("click", async () => {
+            try {
+                await auth.signOut();
+                localStorage.removeItem(CACHE_KEY);
+                if (profilAktif.uid) {
+                    localStorage.removeItem(keyAkun(profilAktif.uid));
+                }
+                hapusPendingPhoto();
+                alert("Anda telah keluar dari akun.");
+                window.location.href = "../TUKAKU_halaman_utama/index.html";
+            } catch (error) {
+                console.error("Gagal keluar:", error);
+                alert("Gagal keluar dari akun.");
+            }
+        });
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit-icons.min.js"></script>
-
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCSpDIw7qJF7RdqKJK7e_0cqpj-AiPAQlA",
-    authDomain: "tukaku.firebaseapp.com",
-    projectId: "tukaku",
-    storageBucket: "tukaku.firebasestorage.app",
-    messagingSenderId: "576057668854",
-    appId: "1:576057668854:web:a693f8e2cd0c1d4d1628d7",
-    measurementId: "G-7B84HVHJFK"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const auth = getAuth(app);
-
-  async function login() {
-    const email = document.getElementById("email_input").value.trim();
-    const password = document.getElementById("password_input").value;
-
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const token = await userCredential.user.getIdToken();
-      localStorage.setItem("token", token);
-      window.location.href = "../TUKAKU_Beranda/index.html";
-    } catch (error) {
-      console.error("Detail error login:", error.code, error.message);
-      window.alert("Gagal Masuk: " + error.code);
-    }
-  }
-
-  // Expose ke global agar bisa dipanggil dari onclick="login()" di HTML
-  window.login = login;
-</script>
-
-
-    </body>
+</body>
 </html>
