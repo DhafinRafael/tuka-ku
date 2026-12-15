@@ -103,7 +103,9 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import {
-            getFirestore,
+            initializeFirestore,
+            persistentLocalCache,
+            persistentMultipleTabManager,
             doc,
             getDoc,
             setDoc
@@ -121,9 +123,14 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = initializeFirestore(app, {
+            localCache: persistentLocalCache({
+                tabManager: persistentMultipleTabManager()
+            })
+        });
 
         const CACHE_KEY = "tukaku_profil_cache";
+        const PENDING_PHOTO_KEY = "tukaku_pending_photo_sync";
         const FOTO_DEFAULT = "images/gambar profile.jpg";
 
         const elNama = document.getElementById("profil_nama");
@@ -136,31 +143,66 @@
 
         let currentUser = null;
         let profilAktif = {
+            uid: "",
             nama: "Pengguna TUKAKU",
             noHp: "-",
             email: "-",
             photoURL: ""
         };
 
-        function bacaCacheProfil() {
+        function keyAkun(uid) {
+            return uid ? `tukaku_profil_${uid}` : CACHE_KEY;
+        }
+
+        function bacaJSON(key) {
             try {
-                const raw = localStorage.getItem(CACHE_KEY);
+                const raw = localStorage.getItem(key);
                 return raw ? JSON.parse(raw) : null;
             } catch (_) {
                 return null;
             }
         }
 
-        function simpanCacheProfil(data) {
+        function simpanJSON(key, val) {
             try {
-                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                localStorage.setItem(key, JSON.stringify(val));
             } catch (err) {
-                console.warn("Gagal menyimpan cache profil ke localStorage:", err);
+                console.warn("Gagal menyimpan ke localStorage:", err);
             }
+        }
+
+        function bacaCacheProfil(uid = "") {
+            if (uid) {
+                const spesifik = bacaJSON(keyAkun(uid));
+                if (spesifik) return spesifik;
+            }
+            return bacaJSON(CACHE_KEY);
+        }
+
+        function simpanCacheProfil(data) {
+            simpanJSON(CACHE_KEY, data);
+            if (data && data.uid) {
+                simpanJSON(keyAkun(data.uid), data);
+            }
+        }
+
+        function simpanPendingPhoto(uid, photoURL) {
+            simpanJSON(PENDING_PHOTO_KEY, { uid, photoURL });
+        }
+
+        function bacaPendingPhoto() {
+            return bacaJSON(PENDING_PHOTO_KEY);
+        }
+
+        function hapusPendingPhoto() {
+            try {
+                localStorage.removeItem(PENDING_PHOTO_KEY);
+            } catch (_) {}
         }
 
         function tampilkanProfilKeUI(data) {
             profilAktif = {
+                uid: data.uid || profilAktif.uid || "",
                 nama: data.nama || "Pengguna TUKAKU",
                 noHp: data.noHp || "-",
                 email: data.email || "-",
@@ -195,8 +237,7 @@
             });
         }
 
-        // Kompresi bertahap agar ukuran Base64 tetap aman di bawah batas dokumen Firestore (~700 KB)
-        async function kompresGambarUntukFirestore(file, maxBytes = 700000) {
+        async function kompresGambarUntukFirestore(file, maxBytes = 650000) {
             const rawDataUrl = await bacaFileKeDataURL(file);
             const img = await muatGambar(rawDataUrl);
 
@@ -238,25 +279,52 @@
             throw new Error("Ukuran gambar terlalu besar untuk disimpan ke profil.");
         }
 
+        async function sinkronkanPendingPhotoJikaAda(user) {
+            const pending = bacaPendingPhoto();
+            if (!user || !pending || pending.uid !== user.uid || !pending.photoURL) return;
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                await setDoc(userRef, { photoURL: pending.photoURL }, { merge: true });
+                hapusPendingPhoto();
+            } catch (_) {
+                // Akan dicoba lagi saat kembali online
+            }
+        }
+
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
-                simpanCacheProfil({
-                    nama: "Belum Masuk",
-                    noHp: "-",
-                    email: "-",
-                    photoURL: ""
-                });
                 currentUser = null;
-                elNama.textContent = "Belum Masuk";
-                elHp.textContent = "-";
-                elEmail.textContent = "-";
-                elFoto.src = FOTO_DEFAULT;
+                const cacheLokal = bacaCacheProfil();
+                if (cacheLokal && cacheLokal.photoURL) {
+                    tampilkanProfilKeUI(cacheLokal);
+                } else if (!cacheLokal) {
+                    elNama.textContent = "Belum Masuk";
+                    elHp.textContent = "-";
+                    elEmail.textContent = "-";
+                    elFoto.src = FOTO_DEFAULT;
+                }
                 return;
             }
 
             currentUser = user;
-            elNama.textContent = user.displayName || profilAktif.nama || "Pengguna TUKAKU";
-            elEmail.textContent = user.email || profilAktif.email || "-";
+            const cacheAkun = bacaCacheProfil(user.uid);
+            const pending = bacaPendingPhoto();
+            const fotoAwal =
+                (pending && pending.uid === user.uid && pending.photoURL) ||
+                (cacheAkun && cacheAkun.photoURL) ||
+                profilAktif.photoURL ||
+                "";
+
+            tampilkanProfilKeUI({
+                uid: user.uid,
+                nama: cacheAkun?.nama || user.displayName || profilAktif.nama || "Pengguna TUKAKU",
+                noHp: cacheAkun?.noHp || profilAktif.noHp || "-",
+                email: cacheAkun?.email || user.email || profilAktif.email || "-",
+                photoURL: fotoAwal
+            });
+
+            await sinkronkanPendingPhotoJikaAda(user);
 
             try {
                 const userRef = doc(db, "users", user.uid);
@@ -264,36 +332,46 @@
 
                 if (snap.exists()) {
                     const data = snap.data();
+                    const pendingTerbaru = bacaPendingPhoto();
+                    const fotoPrioritas =
+                        (pendingTerbaru && pendingTerbaru.uid === user.uid && pendingTerbaru.photoURL)
+                            ? pendingTerbaru.photoURL
+                            : (data.photoURL || fotoAwal || "");
+
                     const profilData = {
+                        uid: user.uid,
                         nama: data.nama || user.displayName || "Pengguna TUKAKU",
                         noHp: data.noHp || "-",
                         email: data.email || user.email || "-",
-                        photoURL: data.photoURL || ""
+                        photoURL: fotoPrioritas
                     };
                     tampilkanProfilKeUI(profilData);
                     simpanCacheProfil(profilData);
                 } else {
                     const defaultData = {
+                        uid: user.uid,
                         nama: user.displayName || "Pengguna TUKAKU",
                         noHp: "-",
                         email: user.email || "-",
-                        photoURL: ""
+                        photoURL: fotoAwal || ""
                     };
-                    await setDoc(userRef, defaultData, { merge: true });
                     tampilkanProfilKeUI(defaultData);
                     simpanCacheProfil(defaultData);
+                    await setDoc(userRef, defaultData, { merge: true });
                 }
             } catch (error) {
-                console.error("Error mengambil/menyimpan data profil Firestore:", error.code || error, error.message || "");
+                console.warn("Firestore sedang offline/tidak terjangkau, memakai data lokal:", error?.code || error);
+            }
+        });
+
+        window.addEventListener("online", () => {
+            if (currentUser) {
+                sinkronkanPendingPhotoJikaAda(currentUser);
             }
         });
 
         function bukaPemilihFoto(event) {
             if (event) event.preventDefault();
-            if (!currentUser) {
-                alert("Anda harus masuk terlebih dahulu untuk mengganti foto profil.");
-                return;
-            }
             inputFoto.click();
         }
 
@@ -304,30 +382,36 @@
             const file = e.target.files?.[0];
             if (!file) return;
 
-            if (!currentUser) {
-                alert("Anda harus masuk terlebih dahulu untuk mengganti foto profil.");
-                inputFoto.value = "";
-                return;
-            }
-
             try {
                 const photoBase64 = await kompresGambarUntukFirestore(file);
-                const userRef = doc(db, "users", currentUser.uid);
-                await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
-
                 const updatedProfil = {
                     ...profilAktif,
-                    nama: profilAktif.nama || currentUser.displayName || "Pengguna TUKAKU",
-                    email: profilAktif.email || currentUser.email || "-",
+                    uid: currentUser?.uid || profilAktif.uid || "",
+                    nama: profilAktif.nama || currentUser?.displayName || "Pengguna TUKAKU",
+                    email: profilAktif.email || currentUser?.email || "-",
                     photoURL: photoBase64
                 };
 
                 tampilkanProfilKeUI(updatedProfil);
                 simpanCacheProfil(updatedProfil);
-                alert("Foto profil berhasil diperbarui!");
+
+                if (currentUser) {
+                    simpanPendingPhoto(currentUser.uid, photoBase64);
+                    try {
+                        const userRef = doc(db, "users", currentUser.uid);
+                        await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
+                        hapusPendingPhoto();
+                        alert("Foto profil berhasil diperbarui dan tersimpan!");
+                    } catch (firestoreErr) {
+                        console.warn("Tersimpan lokal, akan disinkronkan ke Firestore saat online:", firestoreErr?.code || firestoreErr);
+                        alert("Foto profil diperbarui secara lokal (klien sedang offline, akan tersinkron ke akun saat online).");
+                    }
+                } else {
+                    alert("Foto profil diperbarui secara lokal.");
+                }
             } catch (error) {
-                console.error("Gagal memperbarui foto profil:", error.code || error, error.message || "");
-                alert(error?.message || "Gagal menyimpan foto profil. Coba pilih foto dengan ukuran lebih kecil.");
+                console.error("Gagal memperbarui foto profil:", error?.code || error, error?.message || "");
+                alert(error?.message || "Gagal memproses foto profil. Coba pilih foto lain.");
             } finally {
                 inputFoto.value = "";
             }
@@ -337,6 +421,10 @@
             try {
                 await auth.signOut();
                 localStorage.removeItem(CACHE_KEY);
+                if (profilAktif.uid) {
+                    localStorage.removeItem(keyAkun(profilAktif.uid));
+                }
+                hapusPendingPhoto();
                 alert("Anda telah keluar dari akun.");
                 window.location.href = "../TUKAKU_halaman_utama/index.html";
             } catch (error) {
