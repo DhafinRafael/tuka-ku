@@ -295,15 +295,10 @@
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 currentUser = null;
-                const cacheLokal = bacaCacheProfil();
-                if (cacheLokal && cacheLokal.photoURL) {
-                    tampilkanProfilKeUI(cacheLokal);
-                } else if (!cacheLokal) {
-                    elNama.textContent = "Belum Masuk";
-                    elHp.textContent = "-";
-                    elEmail.textContent = "-";
-                    elFoto.src = FOTO_DEFAULT;
-                }
+                elNama.textContent = "Belum Masuk";
+                elHp.textContent = "-";
+                elEmail.textContent = "-";
+                elFoto.src = FOTO_DEFAULT;
                 return;
             }
 
@@ -313,16 +308,18 @@
             const fotoAwal =
                 (pending && pending.uid === user.uid && pending.photoURL) ||
                 (cacheAkun && cacheAkun.photoURL) ||
-                profilAktif.photoURL ||
                 "";
 
-            tampilkanProfilKeUI({
+            const profilAwal = {
                 uid: user.uid,
-                nama: cacheAkun?.nama || user.displayName || profilAktif.nama || "Pengguna TUKAKU",
-                noHp: cacheAkun?.noHp || profilAktif.noHp || "-",
-                email: cacheAkun?.email || user.email || profilAktif.email || "-",
+                nama: cacheAkun?.nama || user.displayName || "Pengguna TUKAKU",
+                noHp: cacheAkun?.noHp || "-",
+                email: cacheAkun?.email || user.email || "-",
                 photoURL: fotoAwal
-            });
+            };
+
+            tampilkanProfilKeUI(profilAwal);
+            simpanCacheProfil(profilAwal);
 
             await sinkronkanPendingPhotoJikaAda(user);
 
@@ -360,7 +357,7 @@
                     await setDoc(userRef, defaultData, { merge: true });
                 }
             } catch (error) {
-                console.warn("Firestore sedang offline/tidak terjangkau, memakai data lokal:", error?.code || error);
+                console.warn("Firestore sedang offline/tidak terjangkau, memakai data akun lokal:", error?.code || error);
             }
         });
 
@@ -372,6 +369,10 @@
 
         function bukaPemilihFoto(event) {
             if (event) event.preventDefault();
+            if (!currentUser) {
+                alert("Silakan masuk ke akun terlebih dahulu untuk mengganti foto profil.");
+                return;
+            }
             inputFoto.click();
         }
 
@@ -382,32 +383,34 @@
             const file = e.target.files?.[0];
             if (!file) return;
 
+            if (!currentUser) {
+                alert("Silakan masuk ke akun terlebih dahulu untuk mengganti foto profil.");
+                inputFoto.value = "";
+                return;
+            }
+
             try {
                 const photoBase64 = await kompresGambarUntukFirestore(file);
                 const updatedProfil = {
                     ...profilAktif,
-                    uid: currentUser?.uid || profilAktif.uid || "",
-                    nama: profilAktif.nama || currentUser?.displayName || "Pengguna TUKAKU",
-                    email: profilAktif.email || currentUser?.email || "-",
+                    uid: currentUser.uid,
+                    nama: profilAktif.nama || currentUser.displayName || "Pengguna TUKAKU",
+                    email: profilAktif.email || currentUser.email || "-",
                     photoURL: photoBase64
                 };
 
                 tampilkanProfilKeUI(updatedProfil);
                 simpanCacheProfil(updatedProfil);
+                simpanPendingPhoto(currentUser.uid, photoBase64);
 
-                if (currentUser) {
-                    simpanPendingPhoto(currentUser.uid, photoBase64);
-                    try {
-                        const userRef = doc(db, "users", currentUser.uid);
-                        await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
-                        hapusPendingPhoto();
-                        alert("Foto profil berhasil diperbarui dan tersimpan!");
-                    } catch (firestoreErr) {
-                        console.warn("Tersimpan lokal, akan disinkronkan ke Firestore saat online:", firestoreErr?.code || firestoreErr);
-                        alert("Foto profil diperbarui secara lokal (klien sedang offline, akan tersinkron ke akun saat online).");
-                    }
-                } else {
-                    alert("Foto profil diperbarui secara lokal.");
+                try {
+                    const userRef = doc(db, "users", currentUser.uid);
+                    await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
+                    hapusPendingPhoto();
+                    alert("Foto profil berhasil diperbarui dan tersimpan di akun!");
+                } catch (firestoreErr) {
+                    console.warn("Tersimpan lokal per akun, akan disinkronkan ke Firestore saat online:", firestoreErr?.code || firestoreErr);
+                    alert("Foto profil tersimpan untuk akun ini dan akan tersinkron ke server saat online.");
                 }
             } catch (error) {
                 console.error("Gagal memperbarui foto profil:", error?.code || error, error?.message || "");
@@ -420,11 +423,16 @@
         btnKeluar.addEventListener("click", async () => {
             try {
                 await auth.signOut();
+                // Hapus cache sesi aktif saja; data per-uid tetap tersimpan untuk login berikutnya
                 localStorage.removeItem(CACHE_KEY);
-                if (profilAktif.uid) {
-                    localStorage.removeItem(keyAkun(profilAktif.uid));
-                }
-                hapusPendingPhoto();
+                currentUser = null;
+                profilAktif = {
+                    uid: "",
+                    nama: "Pengguna TUKAKU",
+                    noHp: "-",
+                    email: "-",
+                    photoURL: ""
+                };
                 alert("Anda telah keluar dari akun.");
                 window.location.href = "../TUKAKU_halaman_utama/index.html";
             } catch (error) {
