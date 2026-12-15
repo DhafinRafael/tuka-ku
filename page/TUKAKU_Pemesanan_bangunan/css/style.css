@@ -5,8 +5,9 @@
 }
 
 html, body {
-    height: 100vh;
+    height: 100%;
     background-color: #6A7487;
+    overflow-x: hidden;
   }
 
 
@@ -112,6 +113,7 @@ html, body {
 
   .icon-back{
     padding-top: 15px;
+    z-index: 145;
   }
 
   .icon-back > a {
@@ -156,7 +158,9 @@ html, body {
 }
 
 .area-title-chat {
-    padding-left: 0px !important;
+    transform: translateX(-16%) !important;
+    justify-content: center;
+    text-align: center;
 }
 
 .border-pemesanan {

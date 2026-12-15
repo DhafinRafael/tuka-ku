@@ -95,6 +95,7 @@ html, body{
     display: flex;
     flex-direction: column;
     gap: 8px;
+    width: 70%;
 }
 
 .tukapay-header {
@@ -109,6 +110,7 @@ html, body{
     font-size: 22px;
     font-weight: 700;
     line-height: 1.1;
+    overflow: hidden;
 }
 
 .tukapay-kanan {
@@ -525,7 +527,7 @@ html, body{
   align-items: center !important;
   justify-content: flex-start;
   gap: 9px;
-  background-color: hsl(56, 100%, 62%);
+  background-color: #f7d500;
   color: #1c1c1c;
   border: none;
   border-radius: 15px;

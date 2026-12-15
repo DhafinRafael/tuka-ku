@@ -125,6 +125,7 @@
             40% { transform: rotate(-16deg); }
             60% { transform: rotate(12deg); }
             80% { transform: rotate(-10deg); }
+             transform: translateX(60%);
         }
 
         .tukaku-toast-notif {
@@ -153,7 +154,7 @@
         .tukaku-bell-badge {
             position: absolute;
             top: -6px;
-            right: -8px;
+            right: -20px;
             background: #ef4444;
             color: #ffffff;
             font-size: 9.5px;
@@ -168,6 +169,10 @@
             line-height: 1;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
             pointer-events: none;
+        }
+
+        .fa-bell{
+            transform: translateX(60%);
         }
 
         .kartu-notif {
@@ -311,18 +316,30 @@
             cursor: default;
         }
 
-        .navbar {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 88%;
-            max-width: 420px;
-            height: 44px;
-            padding-top: 12px;
-            text-align: center;
-            border-radius: 5vh;
-            z-index: 999;
+      .navbar {
+        transform: translateX(6%);
+        transition: transform 0.3s ease-in-out;
+        overflow: hidden;
+        background-color: rgb(255, 242, 61);
+        position: fixed;
+        bottom: 25px;
+        width: 90%;
+        height: 44px;
+        padding-top: 16px;
+        justify-content: center;
+        border-radius: 35px 35px 35px 35px;
+        }
+
+        .navbar > a {
+        padding: 16px;
+        }
+
+        .navbar > a:hover {
+        transform: scale(1.1);
+        /* transition: transform 0.3s ease-in-out; */
+        /* transform: translateY(-5px); */
+        box-shadow: 0px 8px 16px rgb(210, 106, 255);
+        width: 100%;
         }
 
         .glass-effect {
