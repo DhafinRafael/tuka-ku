@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PROFILE</title>
 
-     <link rel="shortcut icon" href="images/favicon.svg">
+    <link rel="shortcut icon" href="images/favicon.svg">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/css/uikit.min.css" />
@@ -15,9 +15,9 @@
 <body>
 
     <div class="bg-yellow">
-            <div class="uk-width-5-6 area-title-chat">
-                <h1 class="area-judul-profile"><b>PROFILE</b></h1>
-            </div>
+        <div class="uk-width-5-6 area-title-chat">
+            <h1 class="area-judul-profile"><b>PROFILE</b></h1>
+        </div>
     </div>
 
     <div class="uk-container">
@@ -76,27 +76,27 @@
     </div>
 
     <div class="navbar glass-effect">
-      <div uk-grid>
-        <div class="uk-width-1-5">
-          <i class="fa fa-bell" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i>
-        </div>
+        <div uk-grid>
+            <div class="uk-width-1-5">
+                <i class="fa fa-bell" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i>
+            </div>
 
-        <div class="uk-width-1-5">
+            <div class="uk-width-1-5">
                 <a href="../TUKAKU_CHAT/index.html"><i class="fa fa-commenting" aria-hidden="true" style="color:#CFCFCF;font-size: 20px;"></i></a>
-        </div>
+            </div>
 
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i></a>
-        </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Beranda/index.html"><i class="fa fa-home" style="color: #CFCFCF; font-size: 24px;"></i></a>
+            </div>
   
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_keranjang/index.html"><i class="fa fa-shopping-cart" style="font-size: 24px; color: #CFCFCF;"></i></a>
-        </div>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_keranjang/index.html"><i class="fa fa-shopping-cart" style="font-size: 24px; color: #CFCFCF;"></i></a>
+            </div>
           
-        <div class="uk-width-1-5">
-          <a href="../TUKAKU_Profile/index.html"><i class="fa fa-user" style="font-size: 24px; color: #000000;"></i></a>
+            <div class="uk-width-1-5">
+                <a href="../TUKAKU_Profile/index.html"><i class="fa fa-user" style="font-size: 24px; color: #000000;"></i></a>
+            </div>
         </div>
-      </div>
     </div>
 
     <script type="module">
@@ -106,8 +106,7 @@
             getFirestore,
             doc,
             getDoc,
-            setDoc,
-            updateDoc
+            setDoc
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -124,6 +123,9 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const CACHE_KEY = "tukaku_profil_cache";
+        const FOTO_DEFAULT = "images/gambar profile.jpg";
+
         const elNama = document.getElementById("profil_nama");
         const elHp = document.getElementById("profil_hp");
         const elEmail = document.getElementById("profil_email");
@@ -133,79 +135,143 @@
         const btnKeluar = document.getElementById("btn_keluar");
 
         let currentUser = null;
+        let profilAktif = {
+            nama: "Pengguna TUKAKU",
+            noHp: "-",
+            email: "-",
+            photoURL: ""
+        };
 
-        function kompresGambarKeDataURL(file, maxSize = 300, quality = 0.75) {
+        function bacaCacheProfil() {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function simpanCacheProfil(data) {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+            } catch (err) {
+                console.warn("Gagal menyimpan cache profil ke localStorage:", err);
+            }
+        }
+
+        function tampilkanProfilKeUI(data) {
+            profilAktif = {
+                nama: data.nama || "Pengguna TUKAKU",
+                noHp: data.noHp || "-",
+                email: data.email || "-",
+                photoURL: data.photoURL || ""
+            };
+            elNama.textContent = profilAktif.nama;
+            elHp.textContent = profilAktif.noHp;
+            elEmail.textContent = profilAktif.email;
+            elFoto.src = profilAktif.photoURL || FOTO_DEFAULT;
+        }
+
+        const cacheAwal = bacaCacheProfil();
+        if (cacheAwal) {
+            tampilkanProfilKeUI(cacheAwal);
+        }
+
+        function bacaFileKeDataURL(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement("canvas");
-                        let width = img.width;
-                        let height = img.height;
-
-                        if (width > height) {
-                            if (width > maxSize) {
-                                height = Math.round((height * maxSize) / width);
-                                width = maxSize;
-                            }
-                        } else {
-                            if (height > maxSize) {
-                                width = Math.round((width * maxSize) / height);
-                                height = maxSize;
-                            }
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext("2d");
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL("image/jpeg", quality));
-                    };
-                    img.onerror = reject;
-                    img.src = e.target.result;
-                };
+                reader.onload = (e) => resolve(e.target.result);
                 reader.onerror = reject;
                 reader.readAsDataURL(file);
             });
         }
 
-        onAuthStateChanged(auth, async (user) => {
-           
+        function muatGambar(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = src;
+            });
+        }
 
+        // Kompresi bertahap agar ukuran Base64 tetap aman di bawah batas dokumen Firestore (~700 KB)
+        async function kompresGambarUntukFirestore(file, maxBytes = 700000) {
+            const rawDataUrl = await bacaFileKeDataURL(file);
+            const img = await muatGambar(rawDataUrl);
+
+            const kandidatUkuran = [360, 280, 220, 180];
+            const kandidatKualitas = [0.75, 0.6, 0.45, 0.35];
+
+            for (const maxDim of kandidatUkuran) {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    }
+                } else {
+                    if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, width);
+                canvas.height = Math.max(1, height);
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                for (const q of kandidatKualitas) {
+                    const dataUrl = canvas.toDataURL("image/jpeg", q);
+                    const perkiraanByte = Math.ceil((dataUrl.length * 3) / 4);
+                    if (perkiraanByte <= maxBytes) {
+                        return dataUrl;
+                    }
+                }
+            }
+
+            throw new Error("Ukuran gambar terlalu besar untuk disimpan ke profil.");
+        }
+
+        onAuthStateChanged(auth, async (user) => {
             if (!user) {
-                localStorage.removeItem("tukaku_profil_cache");
+                simpanCacheProfil({
+                    nama: "Belum Masuk",
+                    noHp: "-",
+                    email: "-",
+                    photoURL: ""
+                });
                 currentUser = null;
                 elNama.textContent = "Belum Masuk";
                 elHp.textContent = "-";
                 elEmail.textContent = "-";
+                elFoto.src = FOTO_DEFAULT;
                 return;
             }
 
             currentUser = user;
-            elNama.textContent = user.displayName || elNama.textContent || "Pengguna TUKAKU";
-            elEmail.textContent = user.email || elEmail.textContent || "-";
+            elNama.textContent = user.displayName || profilAktif.nama || "Pengguna TUKAKU";
+            elEmail.textContent = user.email || profilAktif.email || "-";
 
             try {
                 const userRef = doc(db, "users", user.uid);
                 const snap = await getDoc(userRef);
 
                 if (snap.exists()) {
-                        const data = snap.data();
-                        const profilData = {
-                            nama: data.nama || user.displayName || "Pengguna TUKAKU",
-                            noHp: data.noHp || "-",
-                            email: data.email || user.email || "-",
-                            photoURL: data.photoURL || ""
+                    const data = snap.data();
+                    const profilData = {
+                        nama: data.nama || user.displayName || "Pengguna TUKAKU",
+                        noHp: data.noHp || "-",
+                        email: data.email || user.email || "-",
+                        photoURL: data.photoURL || ""
                     };
-                            elNama.textContent = profilData.nama;
-                            elHp.textContent = profilData.noHp;
-                            elEmail.textContent = profilData.email;
-                            if (profilData.photoURL) {
-                                elFoto.src = profilData.photoURL;
-                    }
-
-                    localStorage.setItem("tukaku_profil_cache", JSON.stringify(profilData));
+                    tampilkanProfilKeUI(profilData);
+                    simpanCacheProfil(profilData);
                 } else {
                     const defaultData = {
                         nama: user.displayName || "Pengguna TUKAKU",
@@ -214,14 +280,12 @@
                         photoURL: ""
                     };
                     await setDoc(userRef, defaultData, { merge: true });
-                    elNama.textContent = defaultData.nama;
-                    elHp.textContent = defaultData.noHp;
-                    elEmail.textContent = defaultData.email;
-                    localStorage.setItem("tukaku_profil_cache", JSON.stringify(defaultData));
+                    tampilkanProfilKeUI(defaultData);
+                    simpanCacheProfil(defaultData);
                 }
-                } catch (error) {
-                    console.error("Error mengambil/menyimpan data profil Firestore:", error.code || error, error.message || "");
-                }
+            } catch (error) {
+                console.error("Error mengambil/menyimpan data profil Firestore:", error.code || error, error.message || "");
+            }
         });
 
         function bukaPemilihFoto(event) {
@@ -237,18 +301,33 @@
         btnGantiFoto.addEventListener("click", bukaPemilihFoto);
 
         inputFoto.addEventListener("change", async (e) => {
-            const file = e.target.files[0];
-            if (!file || !currentUser) return;
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            if (!currentUser) {
+                alert("Anda harus masuk terlebih dahulu untuk mengganti foto profil.");
+                inputFoto.value = "";
+                return;
+            }
 
             try {
-                const photoBase64 = await kompresGambarKeDataURL(file, 300, 0.75);
+                const photoBase64 = await kompresGambarUntukFirestore(file);
                 const userRef = doc(db, "users", currentUser.uid);
                 await setDoc(userRef, { photoURL: photoBase64 }, { merge: true });
-                elFoto.src = photoBase64;
+
+                const updatedProfil = {
+                    ...profilAktif,
+                    nama: profilAktif.nama || currentUser.displayName || "Pengguna TUKAKU",
+                    email: profilAktif.email || currentUser.email || "-",
+                    photoURL: photoBase64
+                };
+
+                tampilkanProfilKeUI(updatedProfil);
+                simpanCacheProfil(updatedProfil);
                 alert("Foto profil berhasil diperbarui!");
             } catch (error) {
-                console.error("Gagal memperbarui foto profil:", error);
-                alert("Gagal menyimpan foto profil.");
+                console.error("Gagal memperbarui foto profil:", error.code || error, error.message || "");
+                alert(error?.message || "Gagal menyimpan foto profil. Coba pilih foto dengan ukuran lebih kecil.");
             } finally {
                 inputFoto.value = "";
             }
@@ -257,6 +336,7 @@
         btnKeluar.addEventListener("click", async () => {
             try {
                 await auth.signOut();
+                localStorage.removeItem(CACHE_KEY);
                 alert("Anda telah keluar dari akun.");
                 window.location.href = "../TUKAKU_halaman_utama/index.html";
             } catch (error) {
@@ -264,8 +344,6 @@
                 alert("Gagal keluar dari akun.");
             }
         });
-        
-        
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.7.1/dist/js/uikit.min.js"></script>
